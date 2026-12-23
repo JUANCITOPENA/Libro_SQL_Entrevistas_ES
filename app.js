@@ -1,6 +1,9 @@
 (() => {
+  const vol01 = window.SQL_VOL01 || [];
   const rawPages = [
-    ...(window.SQL_VOL01 || []),
+    ...(vol01.length ? [vol01[0]] : []),
+    ...(window.SQL_PRELIM_INDEX ? [window.SQL_PRELIM_INDEX] : []),
+    ...vol01.slice(1),
     ...(window.SQL_VOL02 || []),
     ...(window.SQL_VOL03 || []),
     ...(window.SQL_VOL04 || []),
@@ -16,7 +19,7 @@
   let counter = 0;
 
   const pages = rawPages.map((p) => {
-    if (p.isCover || p.isBackCover) return p;
+    if (p.isCover || p.isBackCover || p.isPreliminary) return p;
     counter += 1;
     const html = p.html
       .replace(/\{\{NUM\}\}/g, String(counter))
@@ -92,7 +95,7 @@
       pageEl.innerHTML = "";
       return;
     }
-    if (pageObj.isCover || pageObj.isBackCover) {
+    if (pageObj.isCover || pageObj.isBackCover || pageObj.isPreliminary) {
       pageEl.innerHTML = pageObj.html;
       return;
     }
