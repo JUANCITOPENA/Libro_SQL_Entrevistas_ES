@@ -625,30 +625,36 @@ FROM VentasMes ORDER BY Anio, Mes;</pre>
     isBackCover: true,
     label: "Contraportada",
     html: `
-      <div class="cover-page" style="text-align:center;align-items:center;justify-content:space-between;padding:34px 36px 28px 46px;">
-        <div class="cover-frame"></div>
-        <div class="cover-top" style="display:flex;flex-direction:column;align-items:center;">
-          <div class="cover-kicker" style="margin-bottom:8px;">SQL Server 360° • 10 Volúmenes • 100 Páginas</div>
-          <h1 class="cover-title" style="font-size:2.1rem;margin-bottom:14px;">¡Gracias por Recorrer<br><span>Este Camino Conmigo!</span></h1>
-          <img src="assets/autor_juancito.jpg" alt="Ing. Juancito Peña Vizcaíno" style="width:136px;height:136px;border-radius:50%;object-fit:cover;border:3.5px solid #fbbf24;box-shadow:0 12px 32px rgba(0,0,0,0.45);margin:6px 0 12px;">
-          <div style="font-size:1.12rem;font-weight:800;color:#ffffff;margin-bottom:4px;">Ing. Juancito Peña Vizcaíno</div>
-          <div style="font-size:0.78rem;color:#38bdf8;font-weight:600;margin-bottom:12px;">Ingeniero en Sistemas • Docente Universitario • Líder I+D+i • @JuancitoDevV</div>
-        </div>
+      <div class="cover-page backcover-page">
+        <div class="cover-frame backcover-frame"></div>
 
-        <div class="cover-middle" style="max-width:92%;margin:4px 0;">
-          <p style="font-size:0.88rem;line-height:1.62;color:#e2e8f0;font-style:italic;background:rgba(15,23,42,0.52);border:1px solid rgba(251,191,36,0.35);border-radius:10px;padding:14px 18px;">
-            "Si llegaste hasta esta última página, ya diste un paso que muy pocos se atreven a completar. La ingeniería de datos no se trata solo de memorizar comandos, sino de <strong>entender cómo piensan los datos</strong>, resolver problemas reales con humildad y disciplina, y nunca dejar de aprender. Que cada consulta que escribas construya soluciones que ayuden a otros y te abra las puertas de la carrera que sueñas. ¡Nos vemos en el código y en tu próxima entrevista ganada!"
-          </p>
-        </div>
+        <header class="backcover-header">
+          <div class="backcover-kicker">SQL Server 360° • 10 Volúmenes • 100 Páginas</div>
+          <h1 class="backcover-title">¡Gracias por Recorrer<br><span>Este Camino Conmigo!</span></h1>
+        </header>
 
-        <div class="cover-footer" style="width:100%;flex-direction:column;gap:8px;">
-          <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:0.76rem;">
-            <a href="https://github.com/JUANCITOPENA" target="_blank" style="color:#fbbf24;text-decoration:none;font-weight:700;">GitHub: @JUANCITOPENA</a>
-            <a href="https://www.youtube.com/@JuancitoDevV" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:700;">YouTube: @JuancitoDevV</a>
-            <a href="https://www.linkedin.com/in/juancitope%C3%B1a/" target="_blank" style="color:#a7f3d0;text-decoration:none;font-weight:700;">LinkedIn Oficial</a>
+        <section class="backcover-author" aria-label="Autor de SQL Server 360°">
+          <div class="backcover-photo-ring">
+            <img src="assets/autor_juancito.jpg" alt="Ing. Juancito Peña Vizcaíno" class="backcover-photo">
           </div>
-          <span class="cover-cta" style="font-size:0.76rem;">← Toca o haz clic para volver a abrir el libro</span>
-        </div>
+          <h2 class="backcover-name">Ing. Juancito Peña Vizcaíno</h2>
+          <p class="backcover-role">Ingeniero en Sistemas • Docente Universitario • Líder I+D+i • @JuancitoDevV</p>
+        </section>
+
+        <section class="backcover-message-wrap" aria-label="Mensaje de despedida">
+          <blockquote class="backcover-message">
+            "Si llegaste hasta esta última página, <strong class="gold-hi">ya diste un paso que muy pocos se atreven a completar</strong>. La ingeniería de datos no se trata solo de memorizar comandos, sino de <strong class="gold-hi">entender cómo piensan los datos</strong>, resolver problemas reales con humildad y disciplina, y <strong class="gold-hi">nunca dejar de aprender</strong>. Que cada consulta que escribas construya soluciones que ayuden a otros y te abra las puertas de la carrera que sueñas. <strong class="gold-hi">¡Nos vemos en el código y en tu próxima entrevista ganada!</strong>"
+          </blockquote>
+        </section>
+
+        <footer class="backcover-footer">
+          <div class="backcover-links">
+            <a href="https://github.com/JUANCITOPENA" target="_blank" rel="noopener" class="bc-link bc-github">GitHub: @JUANCITOPENA</a>
+            <a href="https://www.youtube.com/@JuancitoDevV" target="_blank" rel="noopener" class="bc-link bc-youtube">YouTube: @JuancitoDevV</a>
+            <a href="https://www.linkedin.com/in/juancitope%C3%B1a/" target="_blank" rel="noopener" class="bc-link bc-linkedin">LinkedIn: LinkedIn Oficial</a>
+          </div>
+          <span class="cover-cta backcover-cta">← Toca o haz clic para volver a abrir el libro.</span>
+        </footer>
       </div>
     `
   }
