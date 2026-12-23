@@ -16,19 +16,8 @@
     ...(window.SQL_VOL10 || [])
   ];
 
-  const totalContentPages = 100;
-  let counter = 0;
-
-  const pages = rawPages.map((p) => {
-    if (p.isCover || p.isBackCover || p.isPreliminary) return p;
-    counter += 1;
-    const html = p.html
-      .replace(/\{\{NUM\}\}/g, String(counter))
-      .replace(/\{\{TOTAL\}\}/g, String(totalContentPages));
-    return { ...p, id: counter, label: `Página ${counter}/${totalContentPages}`, html };
-  });
-
   // Estado inicial: LIBRO CERRADO en portada (100% altura vertical)
+  let pages = [];
   let isClosed = true;
   let isBackClosed = false;
   let currentIndex = 0;
@@ -41,6 +30,7 @@
   const flipOverlay = document.getElementById("flipOverlay");
   const flipFront = document.getElementById("flipFront");
   const flipBack = document.getElementById("flipBack");
+  const printBookEl = document.getElementById("printBook");
 
   // Resaltador oficial de sintaxis de SQL Server Management Studio (SSMS)
   function highlightTSQL(code) {
@@ -87,6 +77,163 @@
     });
   }
 
+  // ===== MOTOR DE PAGINACIÓN INTELIGENTE (Cero recortes: si no cabe, continúa en la siguiente) =====
+  function buildSmartPages() {
+    isSingleMode = window.innerWidth <= 960;
+    const bookEl = document.getElementById("book");
+    const bookRect = bookEl.getBoundingClientRect();
+    const pageWidth = isSingleMode
+      ? Math.min(740, window.innerWidth * 0.96)
+      : Math.max(320, (Math.min(1440, window.innerWidth * 0.96) / 2));
+    // Altura útil descontando padding vertical y la mini barra editorial inferior
+    const availableHeight = Math.max(420, (bookRect.height || window.innerHeight * 0.96) - 64);
+
+    const measurer = document.createElement("div");
+    measurer.className = "page page-measurer";
+    measurer.style.width = `${pageWidth}px`;
+    measurer.style.height = "auto";
+    measurer.style.position = "fixed";
+    measurer.style.left = "-99999px";
+    measurer.style.top = "0";
+    measurer.style.visibility = "hidden";
+    measurer.style.pointerEvents = "none";
+    document.body.appendChild(measurer);
+
+    const expanded = [];
+    let originalChapterNum = 0;
+
+    rawPages.forEach((p) => {
+      if (p.isCover || p.isBackCover || p.isPreliminary) {
+        expanded.push(p);
+        return;
+      }
+
+      originalChapterNum += 1;
+      const baseHtml = p.html
+        .replace(/\{\{NUM\}\}/g, String(originalChapterNum))
+        .replace(/\{\{TOTAL\}\}/g, "100");
+
+      measurer.innerHTML = `<div class="page-inner">${baseHtml}</div>`;
+      applySyntaxHighlighting(measurer);
+
+      if (measurer.scrollHeight <= availableHeight + 4) {
+        expanded.push({
+          ...p,
+          chapterId: originalChapterNum,
+          rawHtml: baseHtml,
+          isContinuation: false
+        });
+        return;
+      }
+
+      // Si excede la altura disponible, dividir inteligentemente por bloques hijos sin perder contenido
+      const temp = document.createElement("div");
+      temp.innerHTML = baseHtml;
+      const children = Array.from(temp.children);
+
+      const headerEl = children.find((el) => el.classList.contains("page-header"));
+      const titleEl = children.find((el) => el.classList.contains("chapter-title"));
+      const headerHtml = headerEl ? headerEl.outerHTML : "";
+      const titleText = titleEl ? titleEl.textContent.trim() : `Sección ${originalChapterNum}`;
+
+      const bodyBlocks = children.filter(
+        (el) => !el.classList.contains("page-header") && !el.classList.contains("chapter-title")
+      );
+
+      let currentBlocks = [];
+      if (headerEl) currentBlocks.push(headerEl.outerHTML);
+      if (titleEl) currentBlocks.push(titleEl.outerHTML);
+
+      const flushChunk = (isCont) => {
+        expanded.push({
+          ...p,
+          chapterId: originalChapterNum,
+          rawHtml: currentBlocks.join("\n"),
+          isContinuation: isCont
+        });
+      };
+
+      let chunkIndex = 0;
+      for (let i = 0; i < bodyBlocks.length; i++) {
+        const blockHtml = bodyBlocks[i].outerHTML;
+        const candidate = [...currentBlocks, blockHtml].join("\n");
+        measurer.innerHTML = `<div class="page-inner">${candidate}</div>`;
+        applySyntaxHighlighting(measurer);
+
+        const hasBodyAlready = currentBlocks.length > (chunkIndex === 0 ? (headerEl ? 1 : 0) + (titleEl ? 1 : 0) : (headerEl ? 1 : 0) + 1);
+
+        if (measurer.scrollHeight > availableHeight + 4 && hasBodyAlready) {
+          flushChunk(chunkIndex > 0);
+          chunkIndex += 1;
+          currentBlocks = [];
+          if (headerHtml) currentBlocks.push(headerHtml);
+          currentBlocks.push(`<h2 class="chapter-title chapter-cont">${titleText} <span class="cont-badge">(continuación)</span></h2>`);
+          currentBlocks.push(blockHtml);
+        } else {
+          currentBlocks.push(blockHtml);
+        }
+      }
+
+      if (currentBlocks.length > 0) {
+        flushChunk(chunkIndex > 0);
+      }
+    });
+
+    document.body.removeChild(measurer);
+
+    // Renumeración editorial real (sin descontar portada, dedicatoria, índice ni contraportada)
+    const totalDigitalPages = expanded.filter((p) => !p.isCover && !p.isBackCover && !p.isPreliminary).length;
+    let pageCounter = 0;
+
+    pages = expanded.map((p) => {
+      if (p.isCover || p.isBackCover || p.isPreliminary) return p;
+      pageCounter += 1;
+      const updatedHtml = p.rawHtml.replace(
+        /<span class="page-num-pill">[^<]*<\/span>/,
+        `<span class="page-num-pill">Página ${pageCounter} / ${totalDigitalPages}</span>`
+      );
+      return {
+        ...p,
+        id: p.isContinuation ? null : p.chapterId,
+        pageNumber: pageCounter,
+        label: `Página ${pageCounter}/${totalDigitalPages}`,
+        html: updatedHtml
+      };
+    });
+
+    if (currentIndex >= pages.length) {
+      currentIndex = Math.max(0, pages.length - 1);
+    }
+  }
+
+  // ===== CONSTRUCCIÓN COMPLETA PARA EXPORTACIÓN PDF / IMPRESIÓN 6×9 PULGADAS =====
+  function buildPrintBook() {
+    if (!printBookEl || printBookEl.dataset.built === "1") return;
+    let chapterNum = 0;
+    const totalChapters = rawPages.filter((p) => !p.isCover && !p.isBackCover && !p.isPreliminary).length;
+
+    const fragments = rawPages.map((p) => {
+      if (p.isCover) {
+        return `<section class="print-sheet print-fullbleed print-cover">${p.html}</section>`;
+      }
+      if (p.isPreliminary) {
+        return `<section class="print-sheet print-fullbleed print-prelim">${p.html}</section>`;
+      }
+      if (p.isBackCover) {
+        return `<section class="print-sheet print-fullbleed print-backcover">${p.html}</section>`;
+      }
+      chapterNum += 1;
+      const html = p.html
+        .replace(/\{\{NUM\}\}/g, String(chapterNum))
+        .replace(/\{\{TOTAL\}\}/g, String(totalChapters));
+      return `<article class="print-chapter">${html}</article>`;
+    });
+
+    printBookEl.innerHTML = fragments.join("\n");
+    applySyntaxHighlighting(printBookEl);
+    printBookEl.dataset.built = "1";
+  }
+
   function stepSize() {
     return isSingleMode ? 1 : 2;
   }
@@ -94,12 +241,17 @@
   function mountPage(pageEl, pageObj) {
     if (!pageObj) {
       pageEl.innerHTML = "";
+      pageEl.classList.remove("is-content-page", "is-prelim-page");
       return;
     }
     if (pageObj.isCover || pageObj.isBackCover || pageObj.isPreliminary) {
+      pageEl.classList.remove("is-content-page");
+      pageEl.classList.toggle("is-prelim-page", Boolean(pageObj.isPreliminary));
       pageEl.innerHTML = pageObj.html;
       return;
     }
+    pageEl.classList.remove("is-prelim-page");
+    pageEl.classList.add("is-content-page");
     pageEl.innerHTML = `
       <div class="page-inner">
         ${pageObj.html}
@@ -112,6 +264,7 @@
         </nav>
       </div>`;
     applySyntaxHighlighting(pageEl);
+    pageEl.scrollTop = 0;
   }
 
   function render() {
@@ -255,8 +408,8 @@
     if (pageTrigger) {
       e.preventDefault();
       e.stopPropagation();
-      const pageNum = parseInt(pageTrigger.getAttribute("data-goto-page"), 10);
-      const idx = pages.findIndex((p) => p.id === pageNum);
+      const chapterNum = parseInt(pageTrigger.getAttribute("data-goto-page"), 10);
+      const idx = pages.findIndex((p) => p.id === chapterNum);
       if (idx !== -1) goToTarget(idx);
       return true;
     }
@@ -328,6 +481,29 @@
     }
   }, { passive: true });
 
-  window.addEventListener("resize", () => render());
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      buildSmartPages();
+      render();
+    }, 180);
+  });
+
+  window.addEventListener("beforeprint", buildPrintBook);
+
+  // Modo directo de impresión PDF (?print=1)
+  if (new URLSearchParams(window.location.search).get("print") === "1") {
+    buildPrintBook();
+  }
+
+  // API de auditoría automática
+  window.__AUDIT_BOOK__ = () => ({
+    totalRawPages: rawPages.length,
+    totalSmartPages: pages.length,
+    continuationPages: pages.filter((p) => p.isContinuation).length
+  });
+
+  buildSmartPages();
   render();
 })();

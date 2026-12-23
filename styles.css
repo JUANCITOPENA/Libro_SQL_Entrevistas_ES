@@ -1498,3 +1498,150 @@ table.data-table tr:last-child td { border-bottom: none; }
   color: #0f2557;
   text-decoration: underline;
 }
+
+/* ===== Regla de Oro Editorial: Cero contenido recortado en digital y en PDF 6×9 ===== */
+.page.is-content-page {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 37, 87, 0.25) transparent;
+}
+
+.page.is-prelim-page {
+  padding: 0;
+  overflow: hidden;
+}
+
+.page.is-content-page pre.sql {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.page.is-content-page .data-table,
+.page.is-content-page .ssms-window {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.chapter-cont .cont-badge {
+  font-size: 0.72em;
+  font-weight: 600;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Contenedor de impresión oculto en pantalla */
+.print-book {
+  display: none;
+}
+
+/* ===== MODO IMPRESIÓN / EXPORTACIÓN PDF 6 × 9 PULGADAS (300 DPI) ===== */
+@media print {
+  @page {
+    size: 6in 9in;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+
+  @page fullbleed {
+    size: 6in 9in;
+    margin: 0;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .stage,
+  #bookContainer {
+    display: none !important;
+  }
+
+  .print-book {
+    display: block !important;
+    width: 100%;
+  }
+
+  .print-sheet.print-fullbleed {
+    page: fullbleed;
+    width: 6in;
+    height: 9in;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .print-sheet.print-backcover {
+    break-before: page;
+    page-break-before: always;
+    break-after: auto;
+  }
+
+  .print-chapter {
+    break-before: page;
+    page-break-before: always;
+    height: auto !important;
+    overflow: visible !important;
+    color: #0f172a;
+    font-size: 9.5pt;
+    line-height: 1.48;
+  }
+
+  .print-chapter h2,
+  .print-chapter h3,
+  .print-chapter .page-header,
+  .print-chapter .chapter-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-chapter p,
+  .print-chapter li {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .print-chapter pre.sql {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    font-size: 8pt !important;
+    line-height: 1.38 !important;
+    break-inside: auto;
+  }
+
+  .print-chapter table {
+    width: 100% !important;
+    border-collapse: collapse;
+    table-layout: auto;
+    break-inside: auto;
+  }
+
+  .print-chapter thead {
+    display: table-header-group;
+  }
+
+  .print-chapter tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-chapter img,
+  .print-chapter svg,
+  .print-chapter .qr-box,
+  .print-chapter .pioneer-card {
+    max-width: 100% !important;
+    height: auto !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .page-mini-nav {
+    display: none !important;
+  }
+}
