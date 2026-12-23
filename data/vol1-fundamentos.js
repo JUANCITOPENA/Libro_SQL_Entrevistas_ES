@@ -283,7 +283,7 @@ window.SQL_VOL1 = [
           <div>
             <div class="card-title">📲 Descarga y Ejecuta el Script Real en tu SQL Server</div>
             <p style="font-size:0.76rem;margin-bottom:4px;">Escanea el código QR o abre el repositorio oficial en GitHub para crear la base de datos <strong>VentasAnalitica360</strong> (5 tablas, 5,200 ventas reales):</p>
-            <a href="https://github.com/JUANCITOPENA/SQL-Server-Masterclass-360-Joins-Avanzado/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql" target="_blank">github.com/JUANCITOPENA/SQL-Server-Masterclass-360-Joins-Avanzado/.../VentasAnalitica360_Masterclass_Joins-v2.sql</a>
+            <a href="https://github.com/JUANCITOPENA/Libro_SQL_Entrevistas_ES/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql" target="_blank">github.com/JUANCITOPENA/Libro_SQL_Entrevistas_ES/.../VentasAnalitica360_Masterclass_Joins-v2.sql</a>
           </div>
         </div>
       </div>

@@ -760,7 +760,7 @@ UNION ALL SELECT 'Fact_Ventas', COUNT(*) FROM dbo.Fact_Ventas;</pre>
           <div>
             <div class="card-title">📲 Escanea el Código QR o Abre GitHub</div>
             <p style="font-size:0.78rem;margin-bottom:4px;">Descarga el script oficial <code>VentasAnalitica360_Masterclass_Joins-v2.sql</code>, ejecútalo en SSMS y practica en vivo cada una de las 100 páginas de este libro:</p>
-            <a href="https://github.com/JUANCITOPENA/SQL-Server-Masterclass-360-Joins-Avanzado/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql" target="_blank">https://github.com/JUANCITOPENA/SQL-Server-Masterclass-360-Joins-Avanzado/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql</a>
+            <a href="https://github.com/JUANCITOPENA/Libro_SQL_Entrevistas_ES/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql" target="_blank">https://github.com/JUANCITOPENA/Libro_SQL_Entrevistas_ES/blob/main/scripts/VentasAnalitica360_Masterclass_Joins-v2.sql</a>
           </div>
         </div>
       </div>

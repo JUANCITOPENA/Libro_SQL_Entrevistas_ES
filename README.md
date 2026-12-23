@@ -63,8 +63,9 @@ Libro_SQL_Entrevistas_ES/
 │   ├── vol01.js                # Portada + Págs. 1–10
 │   ├── vol02.js ... vol09.js   # Págs. 11–90
 │   └── vol10.js                # Págs. 91–100 + Contraportada
-├── assets/                     # Ilustraciones, retratos de pioneros, ERD y foto del autor
-└── CHECKPOINT_LIBRO_SQL_360.md # Documentación de estado y arquitectura
+├── assets/                     # Ilustraciones, retratos de pioneros, ERD, QR y foto del autor
+└── scripts/
+    └── VentasAnalitica360_Masterclass_Joins-v2.sql  # Script oficial de SQL Server (BD Laboratorio)
 ```
 
 ---
