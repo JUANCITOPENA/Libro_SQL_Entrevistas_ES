@@ -2,6 +2,7 @@
   const vol01 = window.SQL_VOL01 || [];
   const rawPages = [
     ...(vol01.length ? [vol01[0]] : []),
+    ...(window.SQL_PRELIM_DEDICATION ? [window.SQL_PRELIM_DEDICATION] : []),
     ...(window.SQL_PRELIM_INDEX ? [window.SQL_PRELIM_INDEX] : []),
     ...vol01.slice(1),
     ...(window.SQL_VOL02 || []),

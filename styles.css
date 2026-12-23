@@ -1037,3 +1037,211 @@ table.data-table tr:last-child td { border-bottom: none; }
     padding: 0.5dvh 10px 0.7dvh;
   }
 }
+
+/* ===== Página Preliminar: Dedicatoria Editorial Premium ===== */
+.ded-page {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 2.2dvh 22px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(8, 119, 201, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 50% 82%, rgba(214, 166, 58, 0.08) 0%, transparent 46%),
+    linear-gradient(168deg, #0B132B 0%, #0d1d3c 52%, #0a142d 100%);
+  color: #F8F5ED;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.ded-circuit-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 1;
+}
+
+.ded-frame {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid rgba(214, 166, 58, 0.36);
+  padding: 1.8dvh 18px 1.4dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.ded-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(214, 166, 58, 0.14);
+  pointer-events: none;
+}
+
+.ded-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #D6A63A;
+  border-style: solid;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.ded-corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.ded-corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.ded-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.ded-corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.ded-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4dvh;
+}
+
+.ded-emblem {
+  width: clamp(28px, 3.6dvh, 38px);
+  height: auto;
+}
+
+.ded-series {
+  font-size: clamp(8px, 0.92dvh, 10px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(214, 166, 58, 0.88);
+  font-weight: 600;
+}
+
+.ded-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(16px, 2.3dvh, 23px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #F8F5ED;
+  margin: 0;
+}
+
+.ded-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 56%;
+}
+.ded-ornament .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D6A63A, transparent);
+}
+.ded-ornament .diamond {
+  width: 5px;
+  height: 5px;
+  background: #D6A63A;
+  transform: rotate(45deg);
+}
+
+.ded-intro {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(10.5px, 1.32dvh, 13px);
+  line-height: 1.45;
+  color: rgba(248, 245, 237, 0.9);
+  max-width: 90%;
+  margin: 0;
+}
+
+.ded-family-art {
+  width: clamp(68px, 9.5dvh, 92px);
+  height: auto;
+  opacity: 0.92;
+}
+
+.ded-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2dvh;
+  width: 94%;
+}
+
+.ded-block {
+  padding: 1.1dvh 14px;
+  background: linear-gradient(180deg, rgba(18, 59, 103, 0.28) 0%, rgba(11, 19, 43, 0.18) 100%);
+  border-top: 1px solid rgba(214, 166, 58, 0.42);
+  border-bottom: 1px solid rgba(214, 166, 58, 0.18);
+  border-radius: 4px;
+}
+
+.ded-block-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(12px, 1.5dvh, 15px);
+  font-weight: 600;
+  color: #D6A63A;
+  margin: 0 0 0.55dvh 0;
+}
+
+.ded-block p {
+  font-size: clamp(9.5px, 1.16dvh, 11.8px);
+  line-height: 1.42;
+  color: #F8F5ED;
+  margin: 0 0 0.45dvh 0;
+}
+
+.ded-block p:last-child {
+  margin-bottom: 0;
+}
+
+.ded-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35dvh;
+  width: 100%;
+}
+
+.ded-emotional {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(10.5px, 1.3dvh, 13px);
+  color: rgba(248, 245, 237, 0.92);
+  margin: 0;
+}
+
+.ded-signature {
+  font-family: 'Great Vibes', 'Playfair Display', cursive;
+  font-size: clamp(20px, 2.9dvh, 28px);
+  color: #D6A63A;
+  line-height: 1.1;
+}
+
+.ded-author {
+  font-size: clamp(8.5px, 1dvh, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 237, 0.82);
+}
+
+.ded-bottom-rule {
+  width: 44%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 166, 58, 0.65), transparent);
+  margin: 0.25dvh 0;
+}
+
+.ded-motto {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(9.5px, 1.15dvh, 11.5px);
+  letter-spacing: 0.08em;
+  color: rgba(214, 166, 58, 0.92);
+  margin: 0;
+}

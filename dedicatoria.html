@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>Dedicatoria — SQL Server 360°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Configuración de Impresión Editorial Exacta: 6 × 9 pulgadas (15.24 × 22.86 cm) ===== */
+    @page {
+      size: 6in 9in;
+      margin: 0;
+    }
+
+    :root {
+      --azul-noche: #0B132B;
+      --azul-profundo: #123B67;
+      --azul-tech: #0877C9;
+      --dorado: #D6A63A;
+      --marfil: #F8F5ED;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: #060a17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--marfil);
+    }
+
+    /* Hoja física exacta 6 × 9 pulgadas (proporción 2:3) */
+    .dedication-sheet {
+      width: 6in;
+      height: 9in;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(8, 119, 201, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(214, 166, 58, 0.08) 0%, transparent 46%),
+        linear-gradient(168deg, var(--azul-noche) 0%, #0d1d3c 52%, #0a142d 100%);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      padding: 12mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Filigrana digital sutil de fondo (circuitos y nodos luminosos) */
+    .circuit-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: 1;
+    }
+
+    /* Marco editorial interior seguro (respetando 12mm de margen) */
+    .editorial-frame {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      border: 0.8pt solid rgba(214, 166, 58, 0.36);
+      padding: 9mm 9.5mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Doble filete interior sutil */
+    .editorial-frame::before {
+      content: "";
+      position: absolute;
+      inset: 3.5mm;
+      border: 0.5pt solid rgba(214, 166, 58, 0.16);
+      pointer-events: none;
+    }
+
+    /* Esquinas ornamentales doradas */
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--dorado);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+    .corner.tl { top: -1px; left: -1px; border-width: 1.5pt 0 0 1.5pt; }
+    .corner.tr { top: -1px; right: -1px; border-width: 1.5pt 1.5pt 0 0; }
+    .corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5pt 1.5pt; }
+    .corner.br { bottom: -1px; right: -1px; border-width: 0 1.5pt 1.5pt 0; }
+
+    /* Cabecera: Símbolo de libro abierto / luz de conocimiento + Título */
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .knowledge-emblem {
+      width: 44px;
+      height: 36px;
+      display: block;
+    }
+
+    .book-series {
+      font-size: 7.2pt;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(214, 166, 58, 0.88);
+      font-weight: 600;
+    }
+
+    .dedication-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20pt;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--marfil);
+      margin-top: 1mm;
+    }
+
+    .gold-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 58%;
+      margin-top: 1.5mm;
+    }
+
+    .gold-ornament span.line {
+      flex: 1;
+      height: 0.75pt;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .gold-ornament span.diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--dorado);
+      transform: rotate(45deg);
+    }
+
+    /* Frase introductoria en serif elegante */
+    .intro-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 10.6pt;
+      line-height: 1.62;
+      color: rgba(248, 245, 237, 0.88);
+      max-width: 88%;
+      margin-top: 2mm;
+    }
+
+    /* Ilustración artística discreta: amor familiar y gratitud */
+    .family-art {
+      width: 96px;
+      height: 46px;
+      margin: 1mm 0;
+      opacity: 0.92;
+    }
+
+    /* Bloques centrales de dedicatoria */
+    .dedication-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 5.5mm;
+      width: 90%;
+    }
+
+    .dedication-block {
+      padding: 4mm 5mm;
+      background: linear-gradient(180deg, rgba(18, 59, 103, 0.26) 0%, rgba(11, 19, 43, 0.18) 100%);
+      border-top: 0.6pt solid rgba(214, 166, 58, 0.42);
+      border-bottom: 0.6pt solid rgba(214, 166, 58, 0.18);
+      border-radius: 3px;
+    }
+
+    .block-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 12.2pt;
+      font-weight: 600;
+      color: var(--dorado);
+      letter-spacing: 0.03em;
+      margin-bottom: 2mm;
+    }
+
+    .block-text {
+      font-size: 9.2pt;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--marfil);
+    }
+
+    /* Cierre emocional, firma manuscrita y frase final */
+    .closing-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.8mm;
+      width: 100%;
+    }
+
+    .emotional-closing {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 10.2pt;
+      color: rgba(248, 245, 237, 0.92);
+    }
+
+    .signature {
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
+      font-size: 24pt;
+      font-weight: 400;
+      color: var(--dorado);
+      line-height: 1.15;
+      margin-top: 0.5mm;
+    }
+
+    .author-formal {
+      font-size: 8.2pt;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(248, 245, 237, 0.8);
+      margin-top: -1mm;
+    }
+
+    .bottom-rule {
+      width: 44%;
+      height: 0.6pt;
+      background: linear-gradient(90deg, transparent, rgba(214, 166, 58, 0.65), transparent);
+      margin-top: 1.5mm;
+    }
+
+    .final-motto {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 8.8pt;
+      letter-spacing: 0.1em;
+      color: rgba(214, 166, 58, 0.92);
+    }
+
+    /* Impresión exacta sin fondo de pantalla */
+    @media print {
+      html, body {
+        width: 6in;
+        height: 9in;
+        min-height: 0;
+        background: none;
+        display: block;
+      }
+      .dedication-sheet {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dedication-sheet" role="main" aria-label="Dedicatoria de SQL Server 360°">
+    <!-- Filigrana luminosa sutil inspirada en circuitos y conexiones digitales -->
+    <svg class="circuit-bg" viewBox="0 0 600 900" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#0877C9" stroke-width="0.9">
+        <path d="M24 90 H92 L118 116 H168" />
+        <circle cx="168" cy="116" r="2.5" fill="#D6A63A" stroke="none" />
+        <path d="M576 90 H508 L482 116 H432" />
+        <circle cx="432" cy="116" r="2.5" fill="#D6A63A" stroke="none" />
+
+        <path d="M24 790 H86 L112 764 H158" />
+        <circle cx="158" cy="764" r="2.5" fill="#0877C9" stroke="none" />
+        <path d="M576 790 H514 L488 764 H442" />
+        <circle cx="442" cy="764" r="2.5" fill="#0877C9" stroke="none" />
+
+        <path d="M300 18 V54" stroke="#D6A63A" stroke-opacity="0.5" />
+        <path d="M300 846 V882" stroke="#D6A63A" stroke-opacity="0.5" />
+      </g>
+    </svg>
+
+    <section class="editorial-frame">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <!-- 1. Encabezado centrado + Símbolo de libro abierto / luz de conocimiento -->
+      <header class="top-header">
+        <svg class="knowledge-emblem" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Rayos sutiles de luz de conocimiento -->
+          <path d="M32 4 V12 M21 8 L25 14 M43 8 L39 14" stroke="#D6A63A" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="32" cy="17" r="2.2" fill="#D6A63A" />
+          <!-- Libro abierto minimalista -->
+          <path d="M32 24 C25 20 16 20 10 23 V42 C16 39 25 39 32 43 C39 39 48 39 54 42 V23 C48 20 39 20 32 24 Z"
+                stroke="#D6A63A" stroke-width="1.5" stroke-linejoin="round" fill="rgba(8, 119, 201, 0.14)" />
+          <path d="M32 24 V43" stroke="#D6A63A" stroke-width="1.3" />
+        </svg>
+        <div class="book-series">SQL Server 360°</div>
+        <h1 class="dedication-title">DEDICATORIA</h1>
+        <div class="gold-ornament" aria-hidden="true">
+          <span class="line"></span>
+          <span class="diamond"></span>
+          <span class="line"></span>
+        </div>
+      </header>
+
+      <!-- 2. Frase introductoria en tipografía serif elegante -->
+      <p class="intro-quote">
+        Hay logros que llevan nuestro nombre, pero que también pertenecen a quienes nos dieron motivos para alcanzarlos.
+      </p>
+
+      <!-- Ilustración artística discreta de amor familiar y gratitud (lazos de luz y corazón estilizado) -->
+      <svg class="family-art" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 28 C30 28 38 14 60 14 C82 14 90 28 108 28" stroke="#D6A63A" stroke-opacity="0.55" stroke-width="1" />
+        <path d="M12 28 C30 28 38 42 60 42 C82 42 90 28 108 28" stroke="#0877C9" stroke-opacity="0.55" stroke-width="1" />
+        <path d="M60 39 C60 39 47 30.5 47 22.8 C47 18.8 50.2 16 53.8 16 C56.4 16 58.6 17.5 60 19.6 C61.4 17.5 63.6 16 66.2 16 C69.8 16 73 18.8 73 22.8 C73 30.5 60 39 60 39 Z"
+              stroke="#D6A63A" stroke-width="1.35" fill="rgba(214, 166, 58, 0.12)" />
+        <circle cx="12" cy="28" r="2" fill="#D6A63A" />
+        <circle cx="108" cy="28" r="2" fill="#D6A63A" />
+      </svg>
+
+      <!-- 3 y 4. Bloques de dedicatoria -->
+      <div class="dedication-blocks">
+        <article class="dedication-block">
+          <h2 class="block-heading">A mis hijos, Daniela y Dariel</h2>
+          <p class="block-text">
+            Ustedes son mi mayor inspiración, mi alegría y una de las razones más importantes por las que cada día procuro aprender, crecer y superarme.
+          </p>
+          <p class="block-text" style="margin-top: 2mm;">
+            Deseo que estas páginas les recuerden que el conocimiento abre caminos, que los sueños requieren perseverancia y que nunca debemos dejar de aprender, crear y luchar por aquello en lo que creemos.
+          </p>
+          <p class="block-text" style="margin-top: 2mm;">
+            Todo esfuerzo tiene un propósito, y ustedes son parte esencial del mío.
+          </p>
+        </article>
+
+        <article class="dedication-block">
+          <h2 class="block-heading">A mi madre, María</h2>
+          <p class="block-text">
+            Por su amor incondicional, sus sacrificios, sus enseñanzas y sus oraciones. Por cada consejo, por su apoyo constante y por los valores que han guiado mi vida.
+          </p>
+          <p class="block-text" style="margin-top: 2mm;">
+            Gracias por enseñarme, con su ejemplo, que la perseverancia, la humildad y la dedicación son fundamentales para alcanzar nuestros objetivos.
+          </p>
+          <p class="block-text" style="margin-top: 2mm;">
+            Mucho de lo que soy y de lo que he logrado también lleva su huella.
+          </p>
+        </article>
+      </div>
+
+      <!-- 5, 6 y 7. Cierre emocional, firma y frase final -->
+      <footer class="closing-area">
+        <p class="emotional-closing">Con todo mi amor, admiración y gratitud.</p>
+        <div class="signature">Ing. Juancito Peña Vizcaíno</div>
+        <div class="author-formal">Ing. Juancito Peña Vizcaíno</div>
+        <div class="bottom-rule" aria-hidden="true"></div>
+        <p class="final-motto">Aprender, construir, compartir e inspirar.</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
