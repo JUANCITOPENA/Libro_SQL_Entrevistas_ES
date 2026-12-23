@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/sqlserver_actual.svg" alt="SQL Server 360°" width="90" />
+<img src="assets/portada_sql_server_360.png" alt="Portada SQL Server 360° — Ingeniería y Arquitectura" width="340" />
 
 # 📘 SQL Server 360° — Obra Enciclopédica Interactiva (100 Páginas)
 

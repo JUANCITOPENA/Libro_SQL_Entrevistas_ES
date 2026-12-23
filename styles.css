@@ -241,6 +241,8 @@ html, body {
   top: 0;
   bottom: 0;
   width: 22px;
+  z-index: 3;
+  pointer-events: none;
   background: linear-gradient(
     to right,
     rgba(255,255,255,0.16) 0%,
@@ -249,6 +251,45 @@ html, body {
     transparent 100%
   );
   border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Portada con imagen oficial a sangre completa */
+.cover-page.cover-image-mode {
+  padding: 0;
+  background: #0b132b;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cover-image-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cover-image-hint .cover-cta {
+  background: rgba(11, 19, 43, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 /* Marco dorado interior */

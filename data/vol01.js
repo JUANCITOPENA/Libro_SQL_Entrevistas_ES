@@ -4,37 +4,9 @@ window.SQL_VOL01 = [
     isCover: true,
     label: "Portada",
     html: `
-      <div class="cover-page">
-        <div class="cover-frame"></div>
-        <div class="cover-top">
-          <div class="cover-logos">
-            <div class="logo-chip">
-              <img src="assets/sqlserver_actual.svg" alt="Microsoft SQL Server">
-              <span>Microsoft SQL Server</span>
-            </div>
-            <div class="logo-chip">
-              <img src="assets/sqlserver_plain.svg" alt="SQL Express y SSMS">
-              <span>SQL Express &amp; SSMS</span>
-            </div>
-          </div>
-          <div class="cover-kicker">Obra Enciclopédica • 10 Volúmenes • 100 Páginas</div>
-          <h1 class="cover-title">SQL Server <span>360°</span><br>Ingeniería, Arquitectura, DBA y Entrevistas</h1>
-          <p class="cover-sub">
-            Tratado técnico completo en español: desde la teoría matemática (Codd, Venn, Boole), Normalización 1FN–5FN, Modelado Dimensional, Seguridad/Cifrado, ACID y Algoritmos Internos, hasta el dominio absoluto de T-SQL sobre el laboratorio real <strong>VentasAnalitica360</strong>.
-          </p>
-        </div>
-        <div class="cover-middle">
-          <div class="cover-pills">
-            <div>🏛️ Vol. 1–2: Historia, Álgebra y Normalización</div>
-            <div>🔐 Vol. 3–4: Red, Cifrado, ACID y Deadlocks</div>
-            <div>🔍 Vol. 5–6: CRUD Maestro y JOINs 360°</div>
-            <div>⚡ Vol. 7–8: CTE, Ventanas, Vistas, SP y Triggers</div>
-            <div>🧠 Vol. 9: B+Tree, Hash/Merge y Planes</div>
-            <div>🎓 Vol. 10: DBA, Backups y 25 Q&amp;A + Retos</div>
-          </div>
-        </div>
-        <div class="cover-footer">
-          <span>Sintaxis oficial T-SQL + Grillas Results SSMS</span>
+      <div class="cover-page cover-image-mode">
+        <img src="assets/portada_sql_server_360.png" alt="SQL Server 360° — Ingeniería, Arquitectura, DBA y Entrevistas" class="cover-full-img">
+        <div class="cover-image-hint">
           <span class="cover-cta">Toca o haz clic para abrir el libro →</span>
         </div>
       </div>
