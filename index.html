@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>SQL Server 360° — Obra Enciclopédica (100 Páginas)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div id="bookContainer" class="book-container state-closed">
+      <div id="book" class="book">
+        <section id="leftPage" class="page page-left" aria-label="Página izquierda"></section>
+        <div class="book-spine" aria-hidden="true"></div>
+        <section id="rightPage" class="page page-right" aria-label="Página derecha"></section>
+        <div id="flipOverlay" class="flip-overlay" aria-hidden="true">
+          <div class="flip-face flip-front" id="flipFront"></div>
+          <div class="flip-face flip-back" id="flipBack"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Carga modular de los 10 volúmenes (100 páginas + Portada + Contraportada) -->
+  <script src="data/vol01.js"></script>
+  <script src="data/vol02.js"></script>
+  <script src="data/vol03.js"></script>
+  <script src="data/vol04.js"></script>
+  <script src="data/vol05.js"></script>
+  <script src="data/vol06.js"></script>
+  <script src="data/vol07.js"></script>
+  <script src="data/vol08.js"></script>
+  <script src="data/vol09.js"></script>
+  <script src="data/vol10.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
