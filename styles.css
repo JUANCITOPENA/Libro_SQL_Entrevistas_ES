@@ -1438,3 +1438,63 @@ table.data-table tr:last-child td { border-bottom: none; }
   size: 6in 9in;
   margin: 0;
 }
+
+/* ===== Anclas editoriales interactivas (Índice -> Volúmenes + Mini Nav Inicio/Índice/Final) ===== */
+.toc-card[data-goto-page] {
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.toc-card[data-goto-page]:hover {
+  transform: translateY(-1px);
+  border-color: #c9a24b;
+  box-shadow: 0 4px 12px rgba(15, 37, 87, 0.12);
+}
+
+.toc-card[data-goto-page]:hover .toc-pages {
+  background: #0f2557;
+  color: #fbbf24;
+  border-color: #0f2557;
+}
+
+.toc-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toc-footer-links a {
+  color: #0f2557;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.toc-footer-links a:hover {
+  color: #9a7420;
+  text-decoration: underline;
+}
+
+.page-mini-nav {
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.page-mini-nav a {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.page-mini-nav a:hover {
+  color: #0f2557;
+  text-decoration: underline;
+}

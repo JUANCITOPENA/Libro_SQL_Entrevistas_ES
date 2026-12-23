@@ -100,7 +100,17 @@
       pageEl.innerHTML = pageObj.html;
       return;
     }
-    pageEl.innerHTML = `<div class="page-inner">${pageObj.html}</div>`;
+    pageEl.innerHTML = `
+      <div class="page-inner">
+        ${pageObj.html}
+        <nav class="page-mini-nav" aria-label="Navegación rápida editorial">
+          <a href="#portada" data-goto="cover">Portada</a>
+          <span>·</span>
+          <a href="#indice" data-goto="index">Índice General</a>
+          <span>·</span>
+          <a href="#final" data-goto="back">Final</a>
+        </nav>
+      </div>`;
     applySyntaxHighlighting(pageEl);
   }
 
@@ -212,7 +222,62 @@
     return sel && sel.toString().trim().length > 0;
   }
 
+  function goToTarget(targetIdx) {
+    if (isAnimating) return;
+    const lastIdx = pages.length - 1;
+    if (targetIdx <= 0) {
+      animateTurn("prev", () => {
+        isClosed = true;
+        isBackClosed = false;
+        currentIndex = 0;
+      });
+      return;
+    }
+    if (targetIdx >= lastIdx) {
+      animateTurn("next", () => {
+        isClosed = false;
+        isBackClosed = true;
+        currentIndex = lastIdx;
+      });
+      return;
+    }
+    const alignedIdx = isSingleMode ? targetIdx : (targetIdx % 2 === 1 ? targetIdx : targetIdx - 1);
+    const direction = alignedIdx >= currentIndex ? "next" : "prev";
+    animateTurn(direction, () => {
+      isClosed = false;
+      isBackClosed = false;
+      currentIndex = Math.max(1, alignedIdx);
+    });
+  }
+
+  function handleEditorialJump(e) {
+    const pageTrigger = e.target.closest("[data-goto-page]");
+    if (pageTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pageNum = parseInt(pageTrigger.getAttribute("data-goto-page"), 10);
+      const idx = pages.findIndex((p) => p.id === pageNum);
+      if (idx !== -1) goToTarget(idx);
+      return true;
+    }
+    const navTrigger = e.target.closest("[data-goto]");
+    if (navTrigger) {
+      e.preventDefault();
+      e.stopPropagation();
+      const dest = navTrigger.getAttribute("data-goto");
+      if (dest === "cover") goToTarget(0);
+      else if (dest === "back") goToTarget(pages.length - 1);
+      else if (dest === "index") {
+        const idx = pages.findIndex((p) => p.label === "Índice General");
+        if (idx !== -1) goToTarget(idx);
+      }
+      return true;
+    }
+    return false;
+  }
+
   rightPageEl.addEventListener("click", (e) => {
+    if (handleEditorialJump(e)) return;
     if (e.target.closest("a")) return;
     if (hasTextSelection()) return;
     if (isClosed) {
@@ -234,6 +299,7 @@
   });
 
   leftPageEl.addEventListener("click", (e) => {
+    if (handleEditorialJump(e)) return;
     if (e.target.closest("a")) return;
     if (hasTextSelection()) return;
     goPrev();

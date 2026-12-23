@@ -13,7 +13,7 @@ window.SQL_PRELIM_INDEX = {
       <div class="toc-gold-rule" aria-hidden="true"></div>
 
       <section class="toc-grid" aria-label="Listado de los diez volúmenes">
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="1" title="Ir al Volumen 01 (Página 1)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 01</span>
             <span class="toc-pages">Págs. 1–10</span>
@@ -27,7 +27,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="11" title="Ir al Volumen 02 (Página 11)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 02</span>
             <span class="toc-pages">Págs. 11–20</span>
@@ -41,7 +41,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="21" title="Ir al Volumen 03 (Página 21)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 03</span>
             <span class="toc-pages">Págs. 21–30</span>
@@ -55,7 +55,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="31" title="Ir al Volumen 04 (Página 31)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 04</span>
             <span class="toc-pages">Págs. 31–40</span>
@@ -69,7 +69,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="41" title="Ir al Volumen 05 (Página 41)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 05</span>
             <span class="toc-pages">Págs. 41–50</span>
@@ -82,7 +82,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="51" title="Ir al Volumen 06 (Página 51)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 06</span>
             <span class="toc-pages">Págs. 51–60</span>
@@ -96,7 +96,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="61" title="Ir al Volumen 07 (Página 61)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 07</span>
             <span class="toc-pages">Págs. 61–70</span>
@@ -110,7 +110,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="71" title="Ir al Volumen 08 (Página 71)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 08</span>
             <span class="toc-pages">Págs. 71–80</span>
@@ -124,7 +124,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="81" title="Ir al Volumen 09 (Página 81)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 09</span>
             <span class="toc-pages">Págs. 81–90</span>
@@ -138,7 +138,7 @@ window.SQL_PRELIM_INDEX = {
           </ul>
         </article>
 
-        <article class="toc-card">
+        <article class="toc-card" data-goto-page="91" title="Ir al Volumen 10 (Página 91)">
           <div class="toc-card-head">
             <span class="toc-vol-num">VOLUMEN 10</span>
             <span class="toc-pages">Págs. 91–100</span>
@@ -174,7 +174,11 @@ window.SQL_PRELIM_INDEX = {
 
       <footer class="toc-footer">
         <span>SQL Server 360° — Ingeniería, Arquitectura, DBA y Entrevistas</span>
-        <span>Material Preliminar · Índice General</span>
+        <span class="toc-footer-links">
+          <a href="#portada" data-goto="cover">↖ Portada</a>
+          <span>·</span>
+          <a href="#final" data-goto="back">Contraportada ↘</a>
+        </span>
       </footer>
     </div>
   `
