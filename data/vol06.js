@@ -544,6 +544,23 @@ CROSS JOIN (SELECT DISTINCT TOP 5 Categoria FROM dbo.Dim_Productos) c;</pre>
       </div>
     `
   },
+  // LÁMINA INFOGRÁFICA DE LOS 9 JOINS (VentasAnalitica360)
+  {
+    html: `
+      <div class="page-header">
+        <span class="page-kicker">Vol. 6 • Masterclass JOINs 360° • Lámina Visual • ⏱️ 3 min</span>
+        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
+      </div>
+      <h2 class="chapter-title">{{NUM}}. Lámina Infográfica: Los 9 JOINs en SQL Server (VentasAnalitica360)</h2>
+      <div class="sec infographic-plate-sec">
+        <img
+          src="assets/lamina_joins_ventasanalitica360.jpg"
+          alt="JOINs en SQL Server: Caso Práctico VentasAnalitica360 — Matriz 3x3 de los 9 tipos de JOIN"
+          class="infographic-plate-img"
+        >
+      </div>
+    `
+  },
   // PÁGINA 59
   {
     html: `
