@@ -223,6 +223,10 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.Fact_Ventas v WHERE v.ProductoID = p.Product
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Common Table Expressions (CTEs): Modularidad con WITH</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_17_cte.webp" alt="CTE (Common Table Expression) — Consulta Modular con WITH" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 17 • CTE (Common Table Expression): Bloque lógico temporal con WITH reutilizado por la consulta principal.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Consultas Nombradas de Ámbito Único</h3>
