@@ -3,9 +3,9 @@
 **Autor:** Ing. Juancito Peña Vizcaíno  
 **Laboratorio:** `VentasAnalitica360`  
 **Carpeta Raíz:** `coleccion_arte_30/`  
-**Progreso Real Medido:** **18 / 30 imágenes generadas y convertidas a `.webp` HD** (~35–40 seg/imagen)  
-**Bloques Completados:** `01–06` (Arquitectura + Modelo Estrella al 100%), `07–15` (JOINs al 100%), `18–20` (Window Functions, PIVOT, ROLLUP).  
-**Pendientes (12 imágenes en bloques de 4):** `16–17, 21–22` (Bloque C) | `23–26` (Bloque D) | `27–30` (Bloque E).
+**Progreso Real Medido:** **19 / 30 imágenes generadas, convertidas a `.webp` HD e integradas al libro** (~35–40 seg/imagen)  
+**Bloques Completados:** `01–06`, `07–15`, `16`, `18–20`.  
+**Pendientes (11 imágenes — pausa por pico HTTP 503 del servidor):** `17`, `21–30`.
 
 ---
 

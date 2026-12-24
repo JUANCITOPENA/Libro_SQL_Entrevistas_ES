@@ -551,6 +551,10 @@ WHERE c.Ciudad = 'Santiago';</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Orden Lógico de Ejecución vs. Orden de Escritura</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_16_anatomia_consulta_sql.webp" alt="Anatomía de una Consulta JOIN en SQL Server" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 16 • Anatomía de una consulta SQL con JOIN: función de cada cláusula (SELECT, FROM, JOIN, ON, WHERE, GROUP BY, ORDER BY).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 El Secreto Mejor Guardado de SQL</h3>
