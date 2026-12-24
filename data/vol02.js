@@ -587,6 +587,23 @@ GROUP BY t.Anio, c.TipoCliente ORDER BY VentaBruta DESC;</pre>
       </div>
     `
   },
+  // LÁMINA INFOGRÁFICA DEL MODELO ESTRELLA (VentasAnalitica360)
+  {
+    html: `
+      <div class="page-header">
+        <span class="page-kicker">Vol. 2 • Modelado Dimensional • Lámina Visual • ⏱️ 3 min</span>
+        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
+      </div>
+      <h2 class="chapter-title">{{NUM}}. Lámina Infográfica: Arquitectura del Modelo Estrella (VentasAnalitica360)</h2>
+      <div class="sec infographic-plate-sec">
+        <img
+          src="assets/lamina_modelo_estrella_ventasanalitica360.jpg"
+          alt="Arquitectura del Modelo Estrella: VentasAnalitica360 — Diagrama Entidad-Relación Dimensional en SQL Server (5 Tablas)"
+          class="infographic-plate-img"
+        >
+      </div>
+    `
+  },
   // PÁGINA 20
   {
     html: `
