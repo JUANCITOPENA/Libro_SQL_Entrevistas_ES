@@ -573,14 +573,26 @@ CROSS JOIN (SELECT DISTINCT TOP 5 Categoria FROM dbo.Dim_Productos) c;</pre>
       </div>
 
       <div class="sec">
-        <h3>🧭 Recorrido por las 9 Tarjetas Visibles en la Imagen</h3>
+        <h3>🧭 Recorrido Visual: Tarjetas 1 a 3 (INNER, LEFT y LEFT ANTI)</h3>
         <ul class="clean-list">
-          <li><strong>1. <code>INNER JOIN</code> (Insignia: <code>5,175 ventas válidas</code>):</strong> Intersección central en verde azulado entre <code>Clientes</code> y <code>Ventas</code>. Filtra automáticamente las 25 ventas huérfanas y devuelve solo transacciones con cliente válido.</li>
-          <li><strong>2. <code>LEFT JOIN</code> (Insignia: <code>2,000 clientes</code>):</strong> Sombrea todo el círculo izquierdo (<code>Clientes</code>) más la intersección. Conserva el 100% del maestro de clientes, mostrando <code>0</code> compras para los inactivos.</li>
-          <li><strong>3. <code>LEFT ANTI JOIN</code> (Insignia roja: <code>[50 clientes inactivos]</code>):</strong> Sombrea solo la media luna izquierda de <code>Clientes</code> aplicando <code>WHERE f.ClienteID IS NULL</code>. Detecta exactamente a los clientes con IDs <code>1951–2000</code> sin compras.</li>
+          <li><strong>1. <code>INNER JOIN</code> (Insignia: <code>5,175 ventas válidas</code>):</strong> Intersección central en verde azulado entre <code>Clientes</code> y <code>Ventas</code>. Filtra las 25 ventas huérfanas y devuelve solo transacciones con cliente válido.</li>
+          <li><strong>2. <code>LEFT JOIN</code> (Insignia: <code>2,000 clientes</code>):</strong> Sombrea todo el círculo izquierdo (<code>Clientes</code>) más la intersección. Conserva el 100% del maestro de clientes, mostrando <code>0</code> compras para inactivos.</li>
+          <li><strong>3. <code>LEFT ANTI JOIN</code> (Insignia roja: <code>[50 clientes inactivos]</code>):</strong> Sombrea solo la media luna izquierda aplicando <code>WHERE f.ClienteID IS NULL</code>. Detecta los clientes con IDs <code>1951–2000</code> sin compras.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>🧭 Recorrido Visual: Tarjetas 4 a 6 (RIGHT, RIGHT ANTI y FULL OUTER)</h3>
+        <ul class="clean-list">
           <li><strong>4. <code>RIGHT JOIN</code> (Insignia: <code>[50 productos]</code>):</strong> Sombrea todo el círculo derecho (<code>Productos</code>) junto con <code>Ventas</code>, listando los 50 artículos del catálogo incluso con cero ventas.</li>
-          <li><strong>5. <code>RIGHT ANTI JOIN</code> (Insignia roja: <code>[5 sin rotación]</code>):</strong> Sombrea únicamente la media luna derecha de <code>Productos</code> con <code>WHERE f.ProductoID IS NULL</code>. Aísla los 5 productos estancados (IDs <code>46–50</code>, como <em>HoloLens 2</em>).</li>
+          <li><strong>5. <code>RIGHT ANTI JOIN</code> (Insignia roja: <code>[5 sin rotación]</code>):</strong> Sombrea únicamente la media luna derecha con <code>WHERE f.ProductoID IS NULL</code>. Aísla los 5 productos estancados (IDs <code>46–50</code>, como <em>HoloLens 2</em>).</li>
           <li><strong>6. <code>FULL OUTER JOIN</code> (Insignia: <code>Unión total A ∪ B</code>):</strong> Sombrea ambos círculos completos, combinando todos los clientes y todas las ventas con valores <code>NULL</code> donde no hay correspondencia.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>🧭 Recorrido Visual: Tarjetas 7 a 9 (FULL ANTI, CROSS y SELF JOIN)</h3>
+        <ul class="clean-list">
           <li><strong>7. <code>FULL ANTI JOIN</code> (Insignia roja: <code>[75 anomalías]</code>):</strong> Sombrea solo los extremos exteriores dejando el centro en blanco (<code>WHERE c.ClienteID IS NULL OR f.ClienteID IS NULL</code>). Resume en una auditoría los <strong>50 clientes sin compra + 25 ventas huérfanas</strong>.</li>
           <li><strong>8. <code>CROSS JOIN</code> (Insignia: <code>[40 combinaciones]</code>):</strong> Matriz cartesiana que cruza los 4 valores de <code>Segmento</code> (<em>Corporativo, Enterprise, PyME, Retail</em>) contra las <code>10 Categorías</code> de productos sin cláusula <code>ON</code>.</li>
           <li><strong>9. <code>SELF JOIN</code> (Insignia: <code>[20 vendedores]</code>):</strong> Organigrama interno dentro de <code>Dim_Vendedores</code> donde <code>VendedorID (PK)</code> se enlaza consigo mismo mediante <code>SupervisorID</code>, trazando la jerarquía comercial bajo la Dirección General.</li>

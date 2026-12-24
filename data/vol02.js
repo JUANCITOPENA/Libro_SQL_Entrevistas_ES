@@ -616,11 +616,17 @@ GROUP BY t.Anio, c.TipoCliente ORDER BY VentaBruta DESC;</pre>
       </div>
 
       <div class="sec">
-        <h3>🧩 Recorrido por los Componentes Visibles en la Imagen</h3>
+        <h3>🧩 Núcleo de Hechos y Dimensiones Comerciales</h3>
         <ul class="clean-list">
-          <li><strong>Centro — <code>Fact_Ventas</code> (Tabla de Hechos • 5,200 registros • 2024–2026):</strong> Núcleo transaccional del modelo. Contiene <code>PK VentaID (INT IDENTITY)</code>, cuatro llaves foráneas (<code>ClienteID</code>, <code>ProductoID</code>, <code>VendedorID</code>, <code>FechaID</code>) y las métricas <code>Cantidad (INT)</code> y <code>Descuento (DECIMAL(5,2))</code>. <code>FK ClienteID</code> y <code>FK ProductoID</code> permiten <code>NULL</code> de forma controlada para alojar los <strong>25 registros huérfanos</strong> del laboratorio de auditoría.</li>
+          <li><strong>Centro — <code>Fact_Ventas</code> (5,200 registros • 2024–2026):</strong> Núcleo transaccional con <code>PK VentaID (INT IDENTITY)</code>, cuatro llaves foráneas (<code>ClienteID</code>, <code>ProductoID</code>, <code>VendedorID</code>, <code>FechaID</code>) y métricas <code>Cantidad</code> y <code>Descuento</code>. <code>ClienteID</code> y <code>ProductoID</code> permiten <code>NULL</code> para alojar los <strong>25 registros huérfanos</strong> de auditoría.</li>
           <li><strong>Superior Izquierda — <code>Dim_Clientes</code> (2,000 filas):</strong> Almacena <code>PK ClienteID</code>, <code>Nombre</code>, <code>Segmento</code> y <code>Ciudad</code>. Su nota técnica advierte que los <strong>IDs 1951–2000 (50 clientes)</strong> no tienen transacciones en <code>Fact_Ventas</code>.</li>
           <li><strong>Superior Derecha — <code>Dim_Productos</code> (50 filas):</strong> Contiene <code>PK ProductoID</code>, <code>Producto</code>, <code>Categoria</code> y <code>PrecioUnitario (DECIMAL(12,2))</code>. Señala que los <strong>IDs 46–50 (5 productos)</strong> no registran ventas.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>🧭 Jerarquía, Tiempo y Pilares Técnicos</h3>
+        <ul class="clean-list">
           <li><strong>Inferior Izquierda — <code>Dim_Vendedores</code> (20 filas):</strong> Incluye <code>PK VendedorID</code>, <code>Vendedor</code>, <code>Zona</code> y <code>FK SupervisorID (INT NULL)</code>, más una <strong>flecha recursiva externa etiquetada <code>SELF JOIN Jerárquico (Supervisor ↔ Vendedor)</code></strong> que modela la estructura de mando.</li>
           <li><strong>Inferior Derecha — <code>Dim_Tiempo</code> (1,086 días • 36 meses):</strong> Cobertura diaria continua desde <code>2024-01-01</code> hasta <code>2026-12-21</code> con <code>PK FechaID</code>, <code>Fecha</code>, <code>NumMes</code>, <code>Mes</code>, <code>Trimestre</code> y <code>Anio</code>.</li>
           <li><strong>Bloque Inferior (Tres Pilares Técnicos):</strong> Resume las tres decisiones clave del diseño: <strong>Integridad Referencial (<code>PK/FK</code>)</strong>, <strong>Nulabilidad en Auditoría (<code>ClienteID NULL</code>)</strong> y <strong>Granularidad Transaccional</strong> por línea de venta individual.</li>
