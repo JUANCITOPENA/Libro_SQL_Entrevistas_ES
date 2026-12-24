@@ -77,7 +77,7 @@
     });
   }
 
-  // ===== MOTOR DE PAGINACIÓN INTELIGENTE (Cero recortes: si no cabe, continúa en la siguiente) =====
+  // ===== MOTOR DE PAGINACIÓN CONTINUA E INTELIGENTE (Cero recortes y cero espacios vacíos) =====
   function buildSmartPages() {
     isSingleMode = window.innerWidth <= 960;
     const bookEl = document.getElementById("book");
@@ -99,12 +99,18 @@
     measurer.style.pointerEvents = "none";
     document.body.appendChild(measurer);
 
-    const expanded = [];
+    const prelimPages = [];
+    const backCoverPages = [];
+    const contentStream = [];
     let originalChapterNum = 0;
 
     rawPages.forEach((p) => {
-      if (p.isCover || p.isBackCover || p.isPreliminary) {
-        expanded.push(p);
+      if (p.isCover || p.isPreliminary) {
+        prelimPages.push(p);
+        return;
+      }
+      if (p.isBackCover) {
+        backCoverPages.push(p);
         return;
       }
 
@@ -113,93 +119,115 @@
         .replace(/\{\{NUM\}\}/g, String(originalChapterNum))
         .replace(/\{\{TOTAL\}\}/g, "100");
 
-      measurer.innerHTML = `<div class="page-inner">${baseHtml}</div>`;
-      applySyntaxHighlighting(measurer);
-
-      if (measurer.scrollHeight <= availableHeight + 4) {
-        expanded.push({
-          ...p,
-          chapterId: originalChapterNum,
-          rawHtml: baseHtml,
-          isContinuation: false
-        });
-        return;
-      }
-
-      // Si excede la altura disponible, dividir inteligentemente por bloques hijos sin perder contenido
       const temp = document.createElement("div");
       temp.innerHTML = baseHtml;
       const children = Array.from(temp.children);
 
       const headerEl = children.find((el) => el.classList.contains("page-header"));
       const titleEl = children.find((el) => el.classList.contains("chapter-title"));
-      const headerHtml = headerEl ? headerEl.outerHTML : "";
-      const titleText = titleEl ? titleEl.textContent.trim() : `Sección ${originalChapterNum}`;
+      const volMeta = headerEl
+        ? (headerEl.querySelector("span")?.textContent || "SQL SERVER 360°").trim()
+        : "SQL SERVER 360°";
 
       const bodyBlocks = children.filter(
         (el) => !el.classList.contains("page-header") && !el.classList.contains("chapter-title")
       );
 
-      let currentBlocks = [];
-      if (headerEl) currentBlocks.push(headerEl.outerHTML);
-      if (titleEl) currentBlocks.push(titleEl.outerHTML);
+      // Unidad 1 del tema: Título + primer bloque juntos (evita títulos huérfanos al final de página)
+      const firstBodyHtml = bodyBlocks.length > 0 ? bodyBlocks[0].outerHTML : "";
+      const starterHtml = `${titleEl ? titleEl.outerHTML : ""}\n${firstBodyHtml}`;
 
-      const flushChunk = (isCont) => {
-        expanded.push({
-          ...p,
+      contentStream.push({
+        isChapterStart: true,
+        chapterId: originalChapterNum,
+        volMeta,
+        html: starterHtml
+      });
+
+      // Resto de bloques del tema fluyen de forma independiente
+      for (let i = 1; i < bodyBlocks.length; i++) {
+        contentStream.push({
+          isChapterStart: false,
           chapterId: originalChapterNum,
-          rawHtml: currentBlocks.join("\n"),
-          isContinuation: isCont
+          volMeta,
+          html: bodyBlocks[i].outerHTML
         });
-      };
-
-      let chunkIndex = 0;
-      for (let i = 0; i < bodyBlocks.length; i++) {
-        const blockHtml = bodyBlocks[i].outerHTML;
-        const candidate = [...currentBlocks, blockHtml].join("\n");
-        measurer.innerHTML = `<div class="page-inner">${candidate}</div>`;
-        applySyntaxHighlighting(measurer);
-
-        const hasBodyAlready = currentBlocks.length > (chunkIndex === 0 ? (headerEl ? 1 : 0) + (titleEl ? 1 : 0) : (headerEl ? 1 : 0) + 1);
-
-        if (measurer.scrollHeight > availableHeight + 4 && hasBodyAlready) {
-          flushChunk(chunkIndex > 0);
-          chunkIndex += 1;
-          currentBlocks = [];
-          if (headerHtml) currentBlocks.push(headerHtml);
-          currentBlocks.push(`<h2 class="chapter-title chapter-cont">${titleText} <span class="cont-badge">(continuación)</span></h2>`);
-          currentBlocks.push(blockHtml);
-        } else {
-          currentBlocks.push(blockHtml);
-        }
-      }
-
-      if (currentBlocks.length > 0) {
-        flushChunk(chunkIndex > 0);
       }
     });
+
+    // Composición continua: llenar cada página secuencialmente sin saltos innecesarios
+    const composedContentPages = [];
+    let currentBlocks = [];
+    let currentChapters = [];
+    let currentVolMeta = "SQL SERVER 360°";
+
+    const buildCandidateHtml = (volMeta, blocks) => `
+      <div class="page-header">
+        <span>${volMeta}</span>
+        <span class="page-num-pill">Página 000 / 000</span>
+      </div>
+      ${blocks.join("\n")}
+    `;
+
+    const flushPage = () => {
+      if (currentBlocks.length === 0) return;
+      composedContentPages.push({
+        volMeta: currentVolMeta,
+        chapterIds: [...currentChapters],
+        rawBlocks: [...currentBlocks]
+      });
+      currentBlocks = [];
+      currentChapters = [];
+    };
+
+    for (let i = 0; i < contentStream.length; i++) {
+      const unit = contentStream[i];
+      const needsDivider = unit.isChapterStart && currentBlocks.length > 0;
+      const unitHtml = needsDivider
+        ? `<div class="chapter-flow-divider" aria-hidden="true"><span>${unit.volMeta}</span></div>\n${unit.html}`
+        : unit.html;
+
+      const candidateVol = currentBlocks.length === 0 ? unit.volMeta : currentVolMeta;
+      const candidateBlocks = [...currentBlocks, unitHtml];
+
+      measurer.innerHTML = `<div class="page-inner">${buildCandidateHtml(candidateVol, candidateBlocks)}</div>`;
+      applySyntaxHighlighting(measurer);
+
+      if (measurer.scrollHeight <= availableHeight + 4 || currentBlocks.length === 0) {
+        if (currentBlocks.length === 0) currentVolMeta = unit.volMeta;
+        currentBlocks.push(unitHtml);
+        if (unit.isChapterStart) currentChapters.push(unit.chapterId);
+      } else {
+        // No cabe en la página actual -> cerrar página y arrancar nueva con esta unidad (sin divisor)
+        flushPage();
+        currentVolMeta = unit.volMeta;
+        currentBlocks.push(unit.html);
+        if (unit.isChapterStart) currentChapters.push(unit.chapterId);
+      }
+    }
+    flushPage();
 
     document.body.removeChild(measurer);
 
-    // Renumeración editorial real (sin descontar portada, dedicatoria, índice ni contraportada)
-    const totalDigitalPages = expanded.filter((p) => !p.isCover && !p.isBackCover && !p.isPreliminary).length;
-    let pageCounter = 0;
-
-    pages = expanded.map((p) => {
-      if (p.isCover || p.isBackCover || p.isPreliminary) return p;
-      pageCounter += 1;
-      const updatedHtml = p.rawHtml.replace(
-        /<span class="page-num-pill">[^<]*<\/span>/,
-        `<span class="page-num-pill">Página ${pageCounter} / ${totalDigitalPages}</span>`
-      );
+    const totalDigitalPages = composedContentPages.length;
+    const finalizedContentPages = composedContentPages.map((p, idx) => {
+      const pageNum = idx + 1;
+      const html = `
+        <div class="page-header">
+          <span>${p.volMeta}</span>
+          <span class="page-num-pill">Página ${pageNum} / ${totalDigitalPages}</span>
+        </div>
+        ${p.rawBlocks.join("\n")}
+      `;
       return {
-        ...p,
-        id: p.isContinuation ? null : p.chapterId,
-        pageNumber: pageCounter,
-        label: `Página ${pageCounter}/${totalDigitalPages}`,
-        html: updatedHtml
+        chapterIds: p.chapterIds,
+        pageNumber: pageNum,
+        label: `Página ${pageNum}/${totalDigitalPages}`,
+        html
       };
     });
+
+    pages = [...prelimPages, ...finalizedContentPages, ...backCoverPages];
 
     if (currentIndex >= pages.length) {
       currentIndex = Math.max(0, pages.length - 1);
@@ -409,7 +437,7 @@
       e.preventDefault();
       e.stopPropagation();
       const chapterNum = parseInt(pageTrigger.getAttribute("data-goto-page"), 10);
-      const idx = pages.findIndex((p) => p.id === chapterNum);
+      const idx = pages.findIndex((p) => Array.isArray(p.chapterIds) && p.chapterIds.includes(chapterNum));
       if (idx !== -1) goToTarget(idx);
       return true;
     }

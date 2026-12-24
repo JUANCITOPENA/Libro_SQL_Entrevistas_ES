@@ -1530,6 +1530,27 @@ table.data-table tr:last-child td { border-bottom: none; }
   font-style: italic;
 }
 
+/* Separador editorial sutil cuando un nuevo tema arranca en el espacio libre de la misma página */
+.chapter-flow-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 8px;
+  color: #123B67;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chapter-flow-divider::before,
+.chapter-flow-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 166, 58, 0.75), transparent);
+}
+
 /* Contenedor de impresión oculto en pantalla */
 .print-book {
   display: none;
@@ -1583,13 +1604,21 @@ table.data-table tr:last-child td { border-bottom: none; }
   }
 
   .print-chapter {
-    break-before: page;
-    page-break-before: always;
+    break-before: auto;
+    page-break-before: auto;
     height: auto !important;
     overflow: visible !important;
     color: #0f172a;
     font-size: 9.5pt;
     line-height: 1.48;
+    margin-bottom: 14pt;
+    padding-top: 8pt;
+    border-top: 0.75pt solid rgba(214, 166, 58, 0.45);
+  }
+
+  .print-chapter:first-of-type {
+    border-top: none;
+    padding-top: 0;
   }
 
   .print-chapter h2,
