@@ -20,6 +20,10 @@ window.SQL_VOL01 = [
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Inducción a las Bases de Datos: Dato, Información y RDBMS</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/01_Arquitectura_Datos/imagen_01_anatomia_base_datos.webp" alt="Anatomía de una Base de Datos Relacional" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 01 • Anatomía 3D de una base de datos relacional: motor, tablas, claves PK/FK e índices.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal y Pirámide del Conocimiento</h3>
@@ -85,6 +89,10 @@ ORDER BY GananciaUnitaria DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Sistemas OLTP (Transaccionales) vs. OLAP (Analíticos)</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/01_Arquitectura_Datos/imagen_03_modelos_datos.webp" alt="Modelo Relacional (OLTP) vs. Modelo Dimensional (OLAP)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 03 • Comparación visual entre el modelo relacional normalizado (OLTP) y el esquema estrella (OLAP).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Dos Mundos, Dos Arquitecturas</h3>
@@ -463,6 +471,10 @@ WHERE c.Ciudad = 'Santiago';</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Evolución de Microsoft SQL Server (1989–2025) y Ediciones</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/01_Arquitectura_Datos/imagen_02_arquitectura_sql_server.webp" alt="Arquitectura Interna de Microsoft SQL Server" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 02 • Arquitectura interna 3D de SQL Server: Relational Engine, Optimizer, Storage Engine, Buffer Pool y archivos MDF/LDF.</div>
+      </div>
 
       <div class="sec">
         <h3>🏢 De OS/2 a la Nube Híbrida e Inteligencia Artificial</h3>

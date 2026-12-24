@@ -543,6 +543,10 @@ FROM dbo.Dim_Productos ORDER BY MargenUnitario DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Modelado Dimensional: Estrella, Copo de Nieve y Constelación</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/02_Modelo_VentasAnalitica360/imagen_05_tabla_hechos.webp" alt="Anatomía 3D de una Tabla de Hechos — FACT_VENTAS" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 05 • Anatomía tridimensional de FACT_VENTAS: capa de PK, claves foráneas dimensionales y medidas de negocio.</div>
+      </div>
 
       <div class="sec">
         <img src="assets/modelado_dimensional.jpg" alt="Comparación Esquema Estrella, Copo de Nieve y Constelación" style="width:100%;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:6px;">

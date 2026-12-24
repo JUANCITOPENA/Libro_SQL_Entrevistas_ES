@@ -295,6 +295,10 @@ ORDER BY r.Facturado DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. CTEs Recursivas: Jerarquías y Organigrama (Dim_Vendedores)</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/02_Modelo_VentasAnalitica360/imagen_06_self_join_jerarquia.webp" alt="Jerarquía de Vendedores mediante SELF JOIN (DIM_VENDEDORES)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 06 • Organigrama jerárquico de los 20 vendedores en DIM_VENDEDORES mediante relación autorreferenciada (SELF JOIN).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Punto Ancla + Paso Recursivo</h3>

@@ -150,6 +150,10 @@ ORDER BY IngresoBrutoRD DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Agregaciones Multidimensionales: ROLLUP, CUBE, GROUPING SETS y GROUPING()</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_20_rollup.webp" alt="GROUP BY ROLLUP — Subtotales Horizontales y Total General Vertical" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 20 • GROUP BY ROLLUP: jerarquía visual de subtotales por categoría, totales horizontales y total general.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Subtotales y Totales Generales en Una Sola Pasada</h3>
