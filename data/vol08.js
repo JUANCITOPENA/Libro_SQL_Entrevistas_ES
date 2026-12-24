@@ -146,6 +146,79 @@ FROM dbo.vw_ResumenProductos_Idx WITH (NOEXPAND) ORDER BY TotalUnidades DESC;</p
       </div>
     `
   },
+  // LÁMINA 4 — PÁGINA 1: PIPELINE DE PRODUCCIÓN Y VISTA MAESTRA AL 100% (vw_ReporteImpacto360)
+  {
+    isFullPlate: true,
+    volMeta: "Vol. 8 • Vista Maestra de Producción • Lámina Visual",
+    html: `
+      <div class="full-plate-page">
+        <img
+          src="assets/lamina_pipeline_vw_reporteimpacto360.jpg"
+          alt="Pipeline de Producción y Vista Maestra: vw_ReporteImpacto360 — Integración Dimensional, Saneamiento con COALESCE y Consumo BI"
+          class="full-plate-img"
+        >
+      </div>
+    `
+  },
+  // LÁMINA 4 — PÁGINA 2: LECTURA GUIADA, TEORÍA Y ANÁLISIS TÉCNICO
+  {
+    html: `
+      <div class="page-header">
+        <span class="page-kicker">Vol. 8 • Vista Maestra de Producción • Lectura Guiada • ⏱️ 5 min</span>
+        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
+      </div>
+      <h2 class="chapter-title">{{NUM}}. Análisis Visual y Arquitectónico: De Modelo Estrella a Vista Semántica de Producción</h2>
+
+      <div class="sec">
+        <h3>🔭 Vista General de la Lámina</h3>
+        <p>La infografía anterior —<em>"PIPELINE DE PRODUCCIÓN Y VISTA MAESTRA: vw_ReporteImpacto360"</em>— ilustra un flujo de arquitectura de datos de <strong>4 etapas verticales descendentes</strong> que transforma las 5 tablas normalizadas del modelo estrella <code>VentasAnalitica360</code> en una capa semántica desnormalizada, limpia y lista para consumo analítico empresarial.</p>
+      </div>
+
+      <div class="sec">
+        <h3>1️⃣ Etapa 1 — Capa de Origen: Modelo Estrella (5 Tablas)</h3>
+        <ul class="clean-list">
+          <li><strong>Lo que se observa:</strong> <code>Fact_Ventas</code> (<code>5,200 filas • Base</code>) actúa como tabla conductora conectada hacia <code>Dim_Clientes</code>, <code>Dim_Productos</code>, <code>Dim_Vendedores</code> (con enlace recursivo de <code>Supervisor</code>) y <code>Dim_Tiempo</code>.</li>
+          <li><strong>Fundamento Técnico:</strong> Se usa <code>LEFT JOIN</code> hacia <code>Dim_Clientes</code> y el alias <code>s</code> (<code>Supervisor</code>) para <strong>preservar las 5,200 transacciones</strong> sin perder las 25 ventas huérfanas ni al Director General; y <code>INNER JOIN</code> hacia <code>Dim_Productos</code>, <code>Dim_Vendedores</code> y <code>Dim_Tiempo</code> por ser llaves <code>NOT NULL</code> con integridad garantizada.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>2️⃣ Etapa 2 — Motor de Transformación y Saneamiento T-SQL</h3>
+        <ul class="clean-list">
+          <li><strong>Eliminación de Nulos Semánticos (<code>COALESCE</code>):</strong> En Power BI o Excel los <code>NULL</code> generan etiquetas en blanco. Con <code>COALESCE(c.Nombre, 'Cliente Pendiente')</code>, <code>COALESCE(c.Segmento, 'Sin Asignar')</code>, <code>COALESCE(c.Ciudad, 'No Definida')</code> y <code>COALESCE(s.Vendedor, 'Dirección General')</code> estandarizamos excepciones sin alterar las tablas físicas.</li>
+          <li><strong>Precisión Monetaria (<code>CAST</code>):</strong> <code>CAST(f.Cantidad * p.PrecioUnitario * (1 - f.Descuento) AS DECIMAL(14,2)) AS MontoNeto</code> evita errores de punto flotante y garantiza exactitud contable a 2 decimales.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>3️⃣ Etapa 3 — Objeto de Producción: <code>dbo.vw_ReporteImpacto360</code></h3>
+        <ul class="clean-list">
+          <li><strong>Estructura (<code>5,200 filas • 18 columnas</code>):</strong> Agrupada en <em>Temporalidad</em> (6: <code>VentaID</code>, <code>Fecha</code>, <code>NumMes</code>, <code>Mes</code>, <code>Trimestre</code>, <code>Anio</code>), <em>Cliente y Geografía</em> (3: <code>Cliente</code>, <code>Segmento</code>, <code>Ciudad</code>), <em>Producto y Fuerza Comercial</em> (5: <code>Producto</code>, <code>Categoria</code>, <code>Vendedor</code>, <code>Zona</code>, <code>Supervisor</code>) y <em>Métricas Financieras</em> (4: <code>Cantidad</code>, <code>PrecioUnitario</code>, <code>Descuento</code>, <code>MontoNeto</code>).</li>
+          <li><strong>Fundamento Técnico:</strong> Una <code>VIEW</code> no duplica disco; encapsula <code>JOINs</code> y reglas de negocio en un contrato virtual que desacopla el esquema interno de los consumidores.</li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h3>4️⃣ Etapa 4 — Capa de Consumo Empresarial (BI y Aplicaciones)</h3>
+        <ul class="clean-list">
+          <li><strong>Power BI Desktop / Service:</strong> Dashboards 360°, modelado rápido y medidas DAX.</li>
+          <li><strong>Consultas Ad-Hoc y Reportes Ejecutivos:</strong> Ejecución directa en SSMS o conexión nativa desde Excel.</li>
+          <li><strong>APIs y Aplicaciones Corporativas:</strong> Consumo estandarizado con contrato de datos estable.</li>
+        </ul>
+      </div>
+
+      <div class="takeaways">
+        <h4>🎯 Ejercicio Práctico en SSMS</h4>
+        <p>Ejecuta <code>SELECT TOP (50) * FROM dbo.vw_ReporteImpacto360 ORDER BY Fecha DESC, VentaID DESC;</code> y filtra por <code>Cliente = 'Cliente Pendiente'</code> para comprobar cómo las 25 ventas huérfanas quedaron auditables y limpias dentro de la vista.</p>
+      </div>
+
+      <div class="interview-box">
+        <h4>⚠️ Pregunta de Entrevista Senior</h4>
+        <p><strong>P: ¿Por qué exponer una vista como <code>vw_ReporteImpacto360</code> hacia Power BI en lugar de conectar las tablas crudas directamente?</strong><br>
+        <strong>R:</strong> Porque centraliza la lógica de <code>COALESCE()</code>, protege el esquema ante cambios futuros y asegura que todos los reportes de la empresa calculen <code>MontoNeto</code> con exactamente la misma regla de negocio.</p>
+      </div>
+    `
+  },
   // PÁGINA 73
   {
     html: `
