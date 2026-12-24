@@ -114,8 +114,14 @@ html, body {
 
 .page-inner {
   width: 100%;
+  flex: 1;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.sec.sec-flow {
+  margin-bottom: 6px;
 }
 
 .page-left {

@@ -77,7 +77,7 @@
     });
   }
 
-  // ===== MOTOR DE PAGINACIÓN CONTINUA E INTELIGENTE (Cero recortes y cero espacios vacíos) =====
+  // ===== MOTOR DE COMPOSICIÓN EDITORIAL CONTINUA POR MEDICIÓN REAL =====
   function buildSmartPages() {
     isSingleMode = window.innerWidth <= 960;
     const bookEl = document.getElementById("book");
@@ -85,11 +85,11 @@
     const pageWidth = isSingleMode
       ? Math.min(740, window.innerWidth * 0.96)
       : Math.max(320, (Math.min(1440, window.innerWidth * 0.96) / 2));
-    // Altura útil estricta para garantizar 0 scroll vertical en cada hoja
-    const availableHeight = Math.max(400, (bookRect.height || window.innerHeight * 0.96) - 78);
+    // Medición real del alto útil descontando padding superior/inferior (38px) y pie editorial fijo (28px)
+    const availableHeight = Math.max(400, (bookRect.height || window.innerHeight * 0.96) - 70);
 
     const measurer = document.createElement("div");
-    measurer.className = "page page-measurer";
+    measurer.className = "page is-content-page page-measurer";
     measurer.style.width = `${pageWidth}px`;
     measurer.style.height = "auto";
     measurer.style.position = "fixed";
@@ -103,6 +103,42 @@
     const backCoverPages = [];
     const contentStream = [];
     let originalChapterNum = 0;
+
+    // Descompone un bloque .sec en unidades atómicas (manteniendo h3 unido a su primer hijo)
+    function extractAtomicUnits(blockEl, chapterId, volMeta) {
+      if (!blockEl.classList.contains("sec")) {
+        return [{ isChapterStart: false, chapterId, volMeta, html: blockEl.outerHTML }];
+      }
+      const inner = Array.from(blockEl.children);
+      if (inner.length <= 2) {
+        return [{ isChapterStart: false, chapterId, volMeta, html: blockEl.outerHTML }];
+      }
+      const units = [];
+      let i = 0;
+      while (i < inner.length) {
+        const el = inner[i];
+        const tag = el.tagName.toLowerCase();
+        if ((tag === "h3" || tag === "h4") && i + 1 < inner.length) {
+          units.push({
+            isChapterStart: false,
+            chapterId,
+            volMeta,
+            html: `<div class="sec sec-flow">${el.outerHTML}\n${inner[i + 1].outerHTML}</div>`
+          });
+          i += 2;
+        } else {
+          units.push({
+            isChapterStart: false,
+            chapterId,
+            volMeta,
+            html: `<div class="sec sec-flow">${el.outerHTML}</div>`,
+            tableEl: tag === "table" ? el : null
+          });
+          i += 1;
+        }
+      }
+      return units;
+    }
 
     rawPages.forEach((p) => {
       if (p.isCover || p.isPreliminary) {
@@ -133,41 +169,50 @@
         (el) => !el.classList.contains("page-header") && !el.classList.contains("chapter-title")
       );
 
-      // Unidad 1 del tema: Título + primer bloque juntos (evita títulos huérfanos al final de página)
-      const firstBodyHtml = bodyBlocks.length > 0 ? bodyBlocks[0].outerHTML : "";
-      const starterHtml = `${titleEl ? titleEl.outerHTML : ""}\n${firstBodyHtml}`;
-
-      contentStream.push({
-        isChapterStart: true,
-        chapterId: originalChapterNum,
-        volMeta,
-        html: starterHtml
+      // Descomponer todos los bloques del tema en unidades atómicas
+      const chapterUnits = [];
+      bodyBlocks.forEach((blk) => {
+        chapterUnits.push(...extractAtomicUnits(blk, originalChapterNum, volMeta));
       });
 
-      // Resto de bloques del tema fluyen de forma independiente
-      for (let i = 1; i < bodyBlocks.length; i++) {
+      // Unidad inicial del tema: Título + primera unidad atómica (nunca título huérfano, pero compacto)
+      if (chapterUnits.length > 0) {
+        const firstUnit = chapterUnits.shift();
         contentStream.push({
-          isChapterStart: false,
+          isChapterStart: true,
           chapterId: originalChapterNum,
           volMeta,
-          html: bodyBlocks[i].outerHTML
+          html: `${titleEl ? titleEl.outerHTML : ""}\n${firstUnit.html}`
+        });
+        chapterUnits.forEach((u) => contentStream.push(u));
+      } else if (titleEl) {
+        contentStream.push({
+          isChapterStart: true,
+          chapterId: originalChapterNum,
+          volMeta,
+          html: titleEl.outerHTML
         });
       }
     });
 
-    // Composición continua: llenar cada página secuencialmente sin saltos innecesarios
+    // Composición continua real: llena cada página hasta su límite útil
     const composedContentPages = [];
     let currentBlocks = [];
     let currentChapters = [];
     let currentVolMeta = "SQL SERVER 360°";
 
-    const buildCandidateHtml = (volMeta, blocks) => `
-      <div class="page-header">
-        <span>${volMeta}</span>
-        <span class="page-num-pill">Página 000 / 000</span>
-      </div>
-      ${blocks.join("\n")}
-    `;
+    const measureHeight = (volMeta, blocks) => {
+      measurer.innerHTML = `
+        <div class="page-inner">
+          <div class="page-header">
+            <span>${volMeta}</span>
+            <span class="page-num-pill">Página 000 / 000</span>
+          </div>
+          ${blocks.join("\n")}
+        </div>`;
+      applySyntaxHighlighting(measurer);
+      return measurer.scrollHeight;
+    };
 
     const flushPage = () => {
       if (currentBlocks.length === 0) return;
@@ -188,22 +233,48 @@
         : unit.html;
 
       const candidateVol = currentBlocks.length === 0 ? unit.volMeta : currentVolMeta;
-      const candidateBlocks = [...currentBlocks, unitHtml];
+      const h = measureHeight(candidateVol, [...currentBlocks, unitHtml]);
 
-      measurer.innerHTML = `<div class="page-inner">${buildCandidateHtml(candidateVol, candidateBlocks)}</div>`;
-      applySyntaxHighlighting(measurer);
-
-      if (measurer.scrollHeight <= availableHeight + 4 || currentBlocks.length === 0) {
+      if (h <= availableHeight || currentBlocks.length === 0) {
         if (currentBlocks.length === 0) currentVolMeta = unit.volMeta;
         currentBlocks.push(unitHtml);
         if (unit.isChapterStart) currentChapters.push(unit.chapterId);
-      } else {
-        // No cabe en la página actual -> cerrar página y arrancar nueva con esta unidad (sin divisor)
-        flushPage();
-        currentVolMeta = unit.volMeta;
-        currentBlocks.push(unit.html);
-        if (unit.isChapterStart) currentChapters.push(unit.chapterId);
+        continue;
       }
+
+      // Si es una tabla que no cabe entera, intentar fragmentarla por filas repitiendo <thead>
+      if (unit.tableEl) {
+        const thead = unit.tableEl.querySelector("thead");
+        const tbody = unit.tableEl.querySelector("tbody");
+        const rows = tbody ? Array.from(tbody.querySelectorAll("tr")) : [];
+        if (thead && rows.length >= 4) {
+          const tableClass = unit.tableEl.className;
+          let fitCount = 0;
+          for (let r = 2; r < rows.length; r++) {
+            const partialTable = `<div class="sec sec-flow"><table class="${tableClass}">${thead.outerHTML}<tbody>${rows.slice(0, r).map((tr) => tr.outerHTML).join("")}</tbody></table></div>`;
+            if (measureHeight(candidateVol, [...currentBlocks, partialTable]) <= availableHeight) {
+              fitCount = r;
+            } else {
+              break;
+            }
+          }
+          if (fitCount >= 2 && fitCount < rows.length) {
+            const firstPart = `<div class="sec sec-flow"><table class="${tableClass}">${thead.outerHTML}<tbody>${rows.slice(0, fitCount).map((tr) => tr.outerHTML).join("")}</tbody></table></div>`;
+            const restPart = `<div class="sec sec-flow"><table class="${tableClass}">${thead.outerHTML}<tbody>${rows.slice(fitCount).map((tr) => tr.outerHTML).join("")}</tbody></table></div>`;
+            currentBlocks.push(firstPart);
+            flushPage();
+            currentVolMeta = unit.volMeta;
+            currentBlocks.push(restPart);
+            continue;
+          }
+        }
+      }
+
+      // No cabe en la página actual -> cerrar página y arrancar nueva con esta unidad
+      flushPage();
+      currentVolMeta = unit.volMeta;
+      currentBlocks.push(unit.html);
+      if (unit.isChapterStart) currentChapters.push(unit.chapterId);
     }
     flushPage();
 
