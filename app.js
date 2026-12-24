@@ -85,8 +85,8 @@
     const pageWidth = isSingleMode
       ? Math.min(740, window.innerWidth * 0.96)
       : Math.max(320, (Math.min(1440, window.innerWidth * 0.96) / 2));
-    // Altura útil descontando padding vertical y la mini barra editorial inferior
-    const availableHeight = Math.max(420, (bookRect.height || window.innerHeight * 0.96) - 64);
+    // Altura útil estricta para garantizar 0 scroll vertical en cada hoja
+    const availableHeight = Math.max(400, (bookRect.height || window.innerHeight * 0.96) - 78);
 
     const measurer = document.createElement("div");
     measurer.className = "page page-measurer";
@@ -532,6 +532,61 @@
     continuationPages: pages.filter((p) => p.isContinuation).length
   });
 
+  // ===== CONTROLES DE ZOOM / AJUSTAR A PÁGINA / AJUSTAR AL ANCHO (SOLO VISOR DIGITAL) =====
+  let zoomScale = 1;
+  let fitMode = "page"; // "page" | "width"
+  const bookEl = document.getElementById("book");
+  const stageEl = document.getElementById("stage");
+  const zoomLabel = document.getElementById("zoomLabel");
+  const zoomInBtn = document.getElementById("zoomInBtn");
+  const zoomOutBtn = document.getElementById("zoomOutBtn");
+  const fitPageBtn = document.getElementById("fitPageBtn");
+  const fitWidthBtn = document.getElementById("fitWidthBtn");
+
+  function applyViewerTransform() {
+    if (!bookEl || !stageEl) return;
+    bookEl.style.transform = zoomScale === 1 ? "" : `scale(${zoomScale.toFixed(2)})`;
+    bookEl.style.transformOrigin = "center center";
+    stageEl.classList.toggle("zoomed-view", zoomScale > 1.01 || fitMode === "width");
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+    if (fitPageBtn) fitPageBtn.classList.toggle("active", fitMode === "page" && zoomScale === 1);
+    if (fitWidthBtn) fitWidthBtn.classList.toggle("active", fitMode === "width");
+  }
+
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      zoomScale = Math.min(1.6, +(zoomScale + 0.1).toFixed(2));
+      fitMode = "custom";
+      applyViewerTransform();
+    });
+  }
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      zoomScale = Math.max(0.7, +(zoomScale - 0.1).toFixed(2));
+      fitMode = "custom";
+      applyViewerTransform();
+    });
+  }
+  if (fitPageBtn) {
+    fitPageBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fitMode = "page";
+      zoomScale = 1;
+      applyViewerTransform();
+    });
+  }
+  if (fitWidthBtn) {
+    fitWidthBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fitMode = "width";
+      zoomScale = isSingleMode ? 1.08 : 1.16;
+      applyViewerTransform();
+    });
+  }
+
   buildSmartPages();
   render();
+  applyViewerTransform();
 })();

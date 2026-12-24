@@ -1499,12 +1499,10 @@ table.data-table tr:last-child td { border-bottom: none; }
   text-decoration: underline;
 }
 
-/* ===== Regla de Oro Editorial: Cero contenido recortado en digital y en PDF 6×9 ===== */
+/* ===== Regla de Oro Editorial: Visualización completa sin scroll interno + Diagramas protagonistas ===== */
 .page.is-content-page {
-  overflow-y: auto;
+  overflow: visible;
   overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(15, 37, 87, 0.25) transparent;
 }
 
 .page.is-prelim-page {
@@ -1513,14 +1511,108 @@ table.data-table tr:last-child td { border-bottom: none; }
 }
 
 .page.is-content-page pre.sql {
-  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: visible;
   max-width: 100%;
 }
 
 .page.is-content-page .data-table,
 .page.is-content-page .ssms-window {
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible;
+  word-break: break-word;
+}
+
+/* Protagonismo y nitidez para diagramas técnicos, ERD y modelos 2D/3D */
+.page.is-content-page img[src*="modelado_dimensional"],
+.page.is-content-page img[src*="joins_lego_venn"],
+.page.is-content-page img[src*="btree_joins_motor"],
+.page.is-content-page .diagram-box img,
+.page.is-content-page .visual-figure img {
+  width: 100%;
+  max-height: 295px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 59, 103, 0.22);
+  box-shadow: 0 6px 18px rgba(11, 19, 43, 0.12);
+  background: #ffffff;
+  padding: 4px;
+  margin: 6px auto;
+  display: block;
+}
+
+.page.is-content-page .sec svg {
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  display: block;
+  margin: 6px auto;
+}
+
+/* Controles flotantes discretos del visor digital (zoom + ajustar a página/ancho) */
+.viewer-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(214, 166, 58, 0.42);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.72rem;
+}
+
+.viewer-controls button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.viewer-controls button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fbbf24;
+}
+
+.viewer-controls button.active {
+  background: rgba(214, 166, 58, 0.22);
+  border-color: rgba(214, 166, 58, 0.65);
+  color: #fbbf24;
+}
+
+.viewer-controls .zoom-label {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.viewer-controls .vc-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.stage.zoomed-view {
+  overflow: auto;
+}
+
+@media print {
+  .viewer-controls {
+    display: none !important;
+  }
 }
 
 .chapter-cont .cont-badge {

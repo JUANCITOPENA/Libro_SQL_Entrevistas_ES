@@ -24,6 +24,16 @@
     </div>
   </main>
 
+  <!-- Controles discretos del visor digital (ocultos en impresión/PDF) -->
+  <div id="viewerControls" class="viewer-controls" aria-label="Controles de visualización del libro">
+    <button type="button" id="zoomOutBtn" title="Reducir zoom">−</button>
+    <span id="zoomLabel" class="zoom-label">100%</span>
+    <button type="button" id="zoomInBtn" title="Ampliar zoom">+</button>
+    <span class="vc-sep" aria-hidden="true">|</span>
+    <button type="button" id="fitPageBtn" class="vc-mode active" title="Ajustar página completa sin scroll">Página</button>
+    <button type="button" id="fitWidthBtn" class="vc-mode" title="Ajustar al ancho de pantalla">Ancho</button>
+  </div>
+
   <!-- Contenedor exclusivo para exportación editorial a PDF / Impresión 6x9 pulgadas -->
   <div id="printBook" class="print-book" aria-hidden="true"></div>
 
