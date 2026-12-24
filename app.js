@@ -660,4 +660,21 @@
   buildSmartPages();
   render();
   applyViewerTransform();
+
+  // Recalcular paginación exacta una vez cargadas las fuentes web e imágenes (diagramas 2D/3D)
+  const recalcAfterAssets = () => {
+    const prevChapter = pages[currentIndex]?.chapterIds?.[0];
+    buildSmartPages();
+    if (prevChapter) {
+      const idx = pages.findIndex((p) => Array.isArray(p.chapterIds) && p.chapterIds.includes(prevChapter));
+      if (idx !== -1) currentIndex = idx;
+    }
+    render();
+    applyViewerTransform();
+  };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(recalcAfterAssets);
+  }
+  window.addEventListener("load", recalcAfterAssets);
 })();
