@@ -587,20 +587,49 @@ GROUP BY t.Anio, c.TipoCliente ORDER BY VentaBruta DESC;</pre>
       </div>
     `
   },
-  // LÁMINA INFOGRÁFICA DEL MODELO ESTRELLA (VentasAnalitica360)
+  // LÁMINA 2 — PÁGINA 1: ARQUITECTURA DEL MODELO ESTRELLA AL 100% (VentasAnalitica360)
   {
+    isFullPlate: true,
+    volMeta: "Vol. 2 • Modelado Dimensional • Lámina Visual",
     html: `
-      <div class="page-header">
-        <span class="page-kicker">Vol. 2 • Modelado Dimensional • Lámina Visual • ⏱️ 3 min</span>
-        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
-      </div>
-      <h2 class="chapter-title">{{NUM}}. Lámina Infográfica: Arquitectura del Modelo Estrella (VentasAnalitica360)</h2>
-      <div class="sec infographic-plate-sec">
+      <div class="full-plate-page">
         <img
           src="assets/lamina_modelo_estrella_ventasanalitica360.jpg"
           alt="Arquitectura del Modelo Estrella: VentasAnalitica360 — Diagrama Entidad-Relación Dimensional en SQL Server (5 Tablas)"
-          class="infographic-plate-img"
+          class="full-plate-img"
         >
+      </div>
+    `
+  },
+  // LÁMINA 2 — PÁGINA 2: LECTURA GUIADA Y ANÁLISIS VISUAL DEL MODELO ESTRELLA
+  {
+    html: `
+      <div class="page-header">
+        <span class="page-kicker">Vol. 2 • Modelado Dimensional • Lectura Guiada • ⏱️ 4 min</span>
+        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
+      </div>
+      <h2 class="chapter-title">{{NUM}}. Análisis Visual: Anatomía del Modelo Estrella en VentasAnalitica360</h2>
+
+      <div class="sec">
+        <h3>🔭 Vista General de la Lámina</h3>
+        <p>La infografía anterior —<em>"ARQUITECTURA DEL MODELO ESTRELLA: VENTASANALITICA360"</em>— presenta el Diagrama Entidad-Relación (ERD) dimensional bajo el esquema <code>dbo</code>, compuesto por <strong>1 tabla de hechos central</strong> rodeada por <strong>4 tablas de dimensión</strong>, conectadas mediante notación de pata de gallo (<em>Crow's Foot</em>) con cardinalidad <strong>Uno a Muchos (<code>1:*</code>)</strong>.</p>
+      </div>
+
+      <div class="sec">
+        <h3>🧩 Recorrido por los Componentes Visibles en la Imagen</h3>
+        <ul class="clean-list">
+          <li><strong>Centro — <code>Fact_Ventas</code> (Tabla de Hechos • 5,200 registros • 2024–2026):</strong> Núcleo transaccional del modelo. Contiene <code>PK VentaID (INT IDENTITY)</code>, cuatro llaves foráneas (<code>ClienteID</code>, <code>ProductoID</code>, <code>VendedorID</code>, <code>FechaID</code>) y las métricas <code>Cantidad (INT)</code> y <code>Descuento (DECIMAL(5,2))</code>. <code>FK ClienteID</code> y <code>FK ProductoID</code> permiten <code>NULL</code> de forma controlada para alojar los <strong>25 registros huérfanos</strong> del laboratorio de auditoría.</li>
+          <li><strong>Superior Izquierda — <code>Dim_Clientes</code> (2,000 filas):</strong> Almacena <code>PK ClienteID</code>, <code>Nombre</code>, <code>Segmento</code> y <code>Ciudad</code>. Su nota técnica advierte que los <strong>IDs 1951–2000 (50 clientes)</strong> no tienen transacciones en <code>Fact_Ventas</code>.</li>
+          <li><strong>Superior Derecha — <code>Dim_Productos</code> (50 filas):</strong> Contiene <code>PK ProductoID</code>, <code>Producto</code>, <code>Categoria</code> y <code>PrecioUnitario (DECIMAL(12,2))</code>. Señala que los <strong>IDs 46–50 (5 productos)</strong> no registran ventas.</li>
+          <li><strong>Inferior Izquierda — <code>Dim_Vendedores</code> (20 filas):</strong> Incluye <code>PK VendedorID</code>, <code>Vendedor</code>, <code>Zona</code> y <code>FK SupervisorID (INT NULL)</code>, más una <strong>flecha recursiva externa etiquetada <code>SELF JOIN Jerárquico (Supervisor ↔ Vendedor)</code></strong> que modela la estructura de mando.</li>
+          <li><strong>Inferior Derecha — <code>Dim_Tiempo</code> (1,086 días • 36 meses):</strong> Cobertura diaria continua desde <code>2024-01-01</code> hasta <code>2026-12-21</code> con <code>PK FechaID</code>, <code>Fecha</code>, <code>NumMes</code>, <code>Mes</code>, <code>Trimestre</code> y <code>Anio</code>.</li>
+          <li><strong>Bloque Inferior (Tres Pilares Técnicos):</strong> Resume las tres decisiones clave del diseño: <strong>Integridad Referencial (<code>PK/FK</code>)</strong>, <strong>Nulabilidad en Auditoría (<code>ClienteID NULL</code>)</strong> y <strong>Granularidad Transaccional</strong> por línea de venta individual.</li>
+        </ul>
+      </div>
+
+      <div class="takeaways">
+        <h4>🎯 Cierre Pedagógico — Antes de Escribir tu Consulta</h4>
+        <p>Observa siempre las líneas de cardinalidad <code>1</code> hacia <code>*</code> antes de redactar cualquier consulta analítica: comprender qué columnas permiten <code>NULL</code> en <code>Fact_Ventas</code> determina directamente cuándo usar un <code>INNER JOIN</code> (reportes financieros limpios) frente a un <code>LEFT</code> o <code>FULL OUTER JOIN</code> (auditoría de calidad de datos).</p>
       </div>
     `
   },

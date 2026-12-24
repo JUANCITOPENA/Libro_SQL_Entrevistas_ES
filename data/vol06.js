@@ -544,20 +544,52 @@ CROSS JOIN (SELECT DISTINCT TOP 5 Categoria FROM dbo.Dim_Productos) c;</pre>
       </div>
     `
   },
-  // LÁMINA INFOGRÁFICA DE LOS 9 JOINS (VentasAnalitica360)
+  // LÁMINA 1 — PÁGINA 1: JOINS EN SQL SERVER AL 100% (VentasAnalitica360)
   {
+    isFullPlate: true,
+    volMeta: "Vol. 6 • Masterclass JOINs 360° • Lámina Visual",
     html: `
-      <div class="page-header">
-        <span class="page-kicker">Vol. 6 • Masterclass JOINs 360° • Lámina Visual • ⏱️ 3 min</span>
-        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
-      </div>
-      <h2 class="chapter-title">{{NUM}}. Lámina Infográfica: Los 9 JOINs en SQL Server (VentasAnalitica360)</h2>
-      <div class="sec infographic-plate-sec">
+      <div class="full-plate-page">
         <img
           src="assets/lamina_joins_ventasanalitica360.jpg"
           alt="JOINs en SQL Server: Caso Práctico VentasAnalitica360 — Matriz 3x3 de los 9 tipos de JOIN"
-          class="infographic-plate-img"
+          class="full-plate-img"
         >
+      </div>
+    `
+  },
+  // LÁMINA 1 — PÁGINA 2: LECTURA GUIADA Y ANÁLISIS VISUAL DE LOS 9 JOINS
+  {
+    html: `
+      <div class="page-header">
+        <span class="page-kicker">Vol. 6 • Masterclass JOINs 360° • Lectura Guiada • ⏱️ 5 min</span>
+        <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
+      </div>
+      <h2 class="chapter-title">{{NUM}}. Análisis Visual: ¿Qué observamos en la Lámina de JOINs?</h2>
+
+      <div class="sec">
+        <h3>🔭 Vista General de la Lámina</h3>
+        <p>La infografía anterior —<em>"JOINS EN SQL SERVER: CASO PRÁCTICO VENTASANALITICA360"</em>— organiza en una matriz visual de <strong>3×3 (9 tarjetas)</strong> todas las operaciones de unión sobre nuestros datos reales (<strong>2,000 Clientes, 50 Productos, 20 Vendedores y 5,200 Ventas</strong>), usando diagramas de Venn codificados por color: <strong>verde azulado</strong> para coincidencias, <strong>azul rey</strong> para conjuntos completos o exclusivos y <strong>rojo carmesí</strong> para alertas de auditoría (<code>NULL</code>).</p>
+      </div>
+
+      <div class="sec">
+        <h3>🧭 Recorrido por las 9 Tarjetas Visibles en la Imagen</h3>
+        <ul class="clean-list">
+          <li><strong>1. <code>INNER JOIN</code> (Insignia: <code>5,175 ventas válidas</code>):</strong> Intersección central en verde azulado entre <code>Clientes</code> y <code>Ventas</code>. Filtra automáticamente las 25 ventas huérfanas y devuelve solo transacciones con cliente válido.</li>
+          <li><strong>2. <code>LEFT JOIN</code> (Insignia: <code>2,000 clientes</code>):</strong> Sombrea todo el círculo izquierdo (<code>Clientes</code>) más la intersección. Conserva el 100% del maestro de clientes, mostrando <code>0</code> compras para los inactivos.</li>
+          <li><strong>3. <code>LEFT ANTI JOIN</code> (Insignia roja: <code>[50 clientes inactivos]</code>):</strong> Sombrea solo la media luna izquierda de <code>Clientes</code> aplicando <code>WHERE f.ClienteID IS NULL</code>. Detecta exactamente a los clientes con IDs <code>1951–2000</code> sin compras.</li>
+          <li><strong>4. <code>RIGHT JOIN</code> (Insignia: <code>[50 productos]</code>):</strong> Sombrea todo el círculo derecho (<code>Productos</code>) junto con <code>Ventas</code>, listando los 50 artículos del catálogo incluso con cero ventas.</li>
+          <li><strong>5. <code>RIGHT ANTI JOIN</code> (Insignia roja: <code>[5 sin rotación]</code>):</strong> Sombrea únicamente la media luna derecha de <code>Productos</code> con <code>WHERE f.ProductoID IS NULL</code>. Aísla los 5 productos estancados (IDs <code>46–50</code>, como <em>HoloLens 2</em>).</li>
+          <li><strong>6. <code>FULL OUTER JOIN</code> (Insignia: <code>Unión total A ∪ B</code>):</strong> Sombrea ambos círculos completos, combinando todos los clientes y todas las ventas con valores <code>NULL</code> donde no hay correspondencia.</li>
+          <li><strong>7. <code>FULL ANTI JOIN</code> (Insignia roja: <code>[75 anomalías]</code>):</strong> Sombrea solo los extremos exteriores dejando el centro en blanco (<code>WHERE c.ClienteID IS NULL OR f.ClienteID IS NULL</code>). Resume en una auditoría los <strong>50 clientes sin compra + 25 ventas huérfanas</strong>.</li>
+          <li><strong>8. <code>CROSS JOIN</code> (Insignia: <code>[40 combinaciones]</code>):</strong> Matriz cartesiana que cruza los 4 valores de <code>Segmento</code> (<em>Corporativo, Enterprise, PyME, Retail</em>) contra las <code>10 Categorías</code> de productos sin cláusula <code>ON</code>.</li>
+          <li><strong>9. <code>SELF JOIN</code> (Insignia: <code>[20 vendedores]</code>):</strong> Organigrama interno dentro de <code>Dim_Vendedores</code> donde <code>VendedorID (PK)</code> se enlaza consigo mismo mediante <code>SupervisorID</code>, trazando la jerarquía comercial bajo la Dirección General.</li>
+        </ul>
+      </div>
+
+      <div class="takeaways">
+        <h4>🎯 Cierre Pedagógico — Verifica tus Resultados en SSMS</h4>
+        <p>Ejecuta el script del Módulo de JOINs en SQL Server Management Studio y comprueba que los conteos de tus cuadrículas coincidan exactamente con las insignias de la lámina: <code>5,175</code>, <code>50</code>, <code>5</code>, <code>75</code>, <code>40</code> y <code>20</code>.</p>
       </div>
     `
   },

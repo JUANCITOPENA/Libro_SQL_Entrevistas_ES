@@ -663,25 +663,44 @@ table.data-table tr:last-child td { border-bottom: none; }
 .pioneer-card h4 { font-size: 0.82rem; color: #0f172a; margin-bottom: 2px; }
 .pioneer-card p { font-size: 0.75rem; line-height: 1.35; color: #475569; }
 
-/* Lámina infográfica a página completa (100% visible sin recortes) */
-.infographic-plate-sec {
+/* Lámina infográfica a página completa (100% del contenedor sin recortes) */
+.page.is-plate-page {
+  padding: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.full-plate-page {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  background: #ffffff;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 4px 0 0;
-  padding: 4px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  box-sizing: border-box;
+  page-break-before: always;
+  page-break-after: always;
+  break-before: page;
+  break-after: page;
 }
 
-.infographic-plate-img {
+.full-plate-img {
   width: 100%;
-  height: auto;
-  max-height: 64dvh;
+  height: 100%;
   object-fit: contain;
+  object-position: center;
   display: block;
-  border-radius: 6px;
+}
+
+.print-sheet.print-plate {
+  page-break-before: always;
+  page-break-after: always;
+  break-before: page;
+  break-after: page;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
 }
 
 /* Takeaways e Interview */

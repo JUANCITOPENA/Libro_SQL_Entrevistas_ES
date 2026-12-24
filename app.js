@@ -149,6 +149,16 @@
         backCoverPages.push(p);
         return;
       }
+      if (p.isFullPlate) {
+        contentStream.push({
+          isFullPlate: true,
+          html: p.html,
+          volMeta: p.volMeta || "LÁMINA INFOGRÁFICA",
+          chapterId: originalChapterNum,
+          isChapterStart: false
+        });
+        return;
+      }
 
       originalChapterNum += 1;
       const baseHtml = p.html
@@ -227,6 +237,19 @@
 
     for (let i = 0; i < contentStream.length; i++) {
       const unit = contentStream[i];
+
+      // Lámina infográfica a página completa (exclusiva e independiente)
+      if (unit.isFullPlate) {
+        flushPage();
+        composedContentPages.push({
+          isFullPlate: true,
+          volMeta: unit.volMeta,
+          chapterIds: [],
+          rawBlocks: [unit.html]
+        });
+        continue;
+      }
+
       const needsDivider = unit.isChapterStart && currentBlocks.length > 0;
       const unitHtml = needsDivider
         ? `<div class="chapter-flow-divider" aria-hidden="true"><span>${unit.volMeta}</span></div>\n${unit.html}`
@@ -283,6 +306,15 @@
     const totalDigitalPages = composedContentPages.length;
     const finalizedContentPages = composedContentPages.map((p, idx) => {
       const pageNum = idx + 1;
+      if (p.isFullPlate) {
+        return {
+          isFullPlate: true,
+          chapterIds: [],
+          pageNumber: pageNum,
+          label: `Lámina ${pageNum}/${totalDigitalPages}`,
+          html: p.rawBlocks[0]
+        };
+      }
       const html = `
         <div class="page-header">
           <span>${p.volMeta}</span>
@@ -309,7 +341,7 @@
   function buildPrintBook() {
     if (!printBookEl || printBookEl.dataset.built === "1") return;
     let chapterNum = 0;
-    const totalChapters = rawPages.filter((p) => !p.isCover && !p.isBackCover && !p.isPreliminary).length;
+    const totalChapters = rawPages.filter((p) => !p.isCover && !p.isBackCover && !p.isPreliminary && !p.isFullPlate).length;
 
     const fragments = rawPages.map((p) => {
       if (p.isCover) {
@@ -320,6 +352,9 @@
       }
       if (p.isBackCover) {
         return `<section class="print-sheet print-fullbleed print-backcover">${p.html}</section>`;
+      }
+      if (p.isFullPlate) {
+        return `<section class="print-sheet print-fullbleed print-plate">${p.html}</section>`;
       }
       chapterNum += 1;
       const html = p.html
@@ -340,16 +375,17 @@
   function mountPage(pageEl, pageObj) {
     if (!pageObj) {
       pageEl.innerHTML = "";
-      pageEl.classList.remove("is-content-page", "is-prelim-page");
+      pageEl.classList.remove("is-content-page", "is-prelim-page", "is-plate-page");
       return;
     }
-    if (pageObj.isCover || pageObj.isBackCover || pageObj.isPreliminary) {
+    if (pageObj.isCover || pageObj.isBackCover || pageObj.isPreliminary || pageObj.isFullPlate) {
       pageEl.classList.remove("is-content-page");
       pageEl.classList.toggle("is-prelim-page", Boolean(pageObj.isPreliminary));
+      pageEl.classList.toggle("is-plate-page", Boolean(pageObj.isFullPlate));
       pageEl.innerHTML = pageObj.html;
       return;
     }
-    pageEl.classList.remove("is-prelim-page");
+    pageEl.classList.remove("is-prelim-page", "is-plate-page");
     pageEl.classList.add("is-content-page");
     pageEl.innerHTML = `
       <div class="page-inner">
