@@ -224,7 +224,7 @@ WHERE rn <= 2 AND Categoria IN ('Computadoras', 'Servidores');</pre>
       <div class="sec">
         <h3>🏛️ Los Arquitectos que Cambiaron la Computación</h3>
         <div class="grid-2">
-          <div class="pioneer-card">
+          <div class="pioneer-card" style="grid-column: 1 / -1;">
             <img class="pioneer-photo" src="assets/edgar_codd.jpg" alt="Edgar F. Codd">
             <div>
               <h4>Edgar F. Codd (1923–2003)</h4>
@@ -232,10 +232,17 @@ WHERE rn <= 2 AND Categoria IN ('Computadoras', 'Servidores');</pre>
             </div>
           </div>
           <div class="pioneer-card">
-            <div class="pioneer-photo" style="display:flex;align-items:center;justify-content:center;font-weight:800;color:#1e3a8a;font-size:0.88rem;">DC &amp; RB</div>
+            <img class="pioneer-photo" src="assets/donald_chamberlin.jpg" alt="Donald D. Chamberlin">
             <div>
-              <h4>Donald Chamberlin &amp; Raymond Boyce</h4>
-              <p>En <strong>1974</strong> crearon <strong>SEQUEL</strong> (<em>Structured English Query Language</em>) para IBM System R. Tras un conflicto de marca pasó a llamarse <strong>SQL</strong>, convirtiéndose en estándar ANSI (1986) e ISO (1987).</p>
+              <h4>Donald D. Chamberlin (1944–)</h4>
+              <p>Investigador de IBM y co-creador de <strong>SEQUEL / SQL</strong> (1974) para System R. Líder clave en su estandarización ANSI (1986) e ISO (1987), y posteriormente co-diseñador de <strong>XQuery</strong>.</p>
+            </div>
+          </div>
+          <div class="pioneer-card">
+            <img class="pioneer-photo" src="assets/raymond_boyce.jpg" alt="Raymond F. Boyce">
+            <div>
+              <h4>Raymond F. Boyce (1947–1974)</h4>
+              <p>Científico de la computación en IBM, co-creador de <strong>SEQUEL / SQL</strong> junto a Chamberlin y co-autor de la Forma Normal de Boyce-Codd (<strong>BCNF</strong>) junto a Edgar F. Codd.</p>
             </div>
           </div>
         </div>
