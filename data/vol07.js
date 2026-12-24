@@ -371,6 +371,10 @@ FROM Organigrama ORDER BY Nivel, RutaJerarquica OPTION (MAXRECURSION 10);</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Introducción a Funciones de Ventana: OVER() vs. GROUP BY</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_18_window_functions.webp" alt="WINDOW FUNCTIONS — PARTITION BY, ORDER BY y SUM() OVER" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 18 • Window Functions: Rankings y acumulados progresivos sin colapsar las filas individuales.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Calcular Agregados Sin Colapsar Filas</h3>
@@ -658,6 +662,10 @@ FROM Mensual WHERE Anio = 2025 ORDER BY NumMes;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Transformación Matricial: PIVOT y UNPIVOT en Reportes</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_19_pivot.webp" alt="PIVOT — Transformación de Filas en Columnas" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 19 • PIVOT: Conversión de tabla vertical (Categoría/Mes) a matriz ejecutiva de columnas.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Rotación Entre Filas y Columnas</h3>

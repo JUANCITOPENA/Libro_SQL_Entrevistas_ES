@@ -724,6 +724,15 @@ UNION ALL SELECT 'Fact_Ventas', COUNT(*) FROM dbo.Fact_Ventas;</pre>
       </div>
     `
   },
+  {
+    isFullPlate: true,
+    volMeta: "Vol. 1 • Laboratorio VentasAnalitica360 • Modelo Estrella",
+    html: `
+      <div class="full-plate-page">
+        <img src="coleccion_arte_30/02_Modelo_VentasAnalitica360/imagen_04_modelo_estrella_ventas.webp" alt="Arquitectura dimensional de VentasAnalitica360 — Modelo Estrella de 5 Tablas" class="full-plate-img">
+      </div>
+    `
+  },
   // PÁGINA 10
   {
     html: `

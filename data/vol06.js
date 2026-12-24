@@ -218,6 +218,10 @@ GROUP BY ROLLUP (t.Anio, v.EstatusEntrega);</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. INNER JOIN (A ∩ B): Estándar ANSI-92 y Márgenes Netos</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_07_inner_join.webp" alt="INNER JOIN — La Intersección (A ∩ B)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 07 • INNER JOIN: Devuelve únicamente los registros coincidentes en ambas tablas (A ∩ B).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Intersección Estricta de Conjuntos (A ∩ B)</h3>
@@ -276,6 +280,14 @@ ORDER BY MargenNetoRD DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. LEFT JOIN y LEFT ANTI-JOIN (A − B): Los 100 Clientes Sin Compras</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_08_left_join.webp" alt="LEFT JOIN — Conservar el Conjunto Izquierdo" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 08 • LEFT JOIN: Conserva el 100% de la tabla izquierda y rellena con NULL donde no hay coincidencia.</div>
+      </div>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_11_left_anti_join.webp" alt="LEFT ANTI JOIN — A EXCEPTO B (50 clientes sin compras)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 11 • LEFT ANTI JOIN: Patrón LEFT JOIN + IS NULL para aislar los 50 clientes sin compras.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Preservar la Tabla Izquierda y Detectar Ausencias</h3>
@@ -343,6 +355,14 @@ ORDER BY c.ClienteID ASC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. RIGHT JOIN y RIGHT ANTI-JOIN (B − A): Los 5 Productos Estancados</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_09_right_join.webp" alt="RIGHT JOIN — Conservar el Conjunto Derecho" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 09 • RIGHT JOIN: Conserva el 100% de la tabla derecha (DIM_PRODUCTOS) aunque no existan ventas.</div>
+      </div>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_12_right_anti_join.webp" alt="RIGHT ANTI JOIN — Productos sin Ventas" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 12 • RIGHT ANTI JOIN: Patrón RIGHT JOIN + IS NULL para descubrir los 5 productos sin rotación.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Simetría Derecha para Auditoría de Catálogo</h3>
@@ -413,6 +433,14 @@ ORDER BY CapitalInmovilizadoRD DESC;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. FULL OUTER JOIN y FULL ANTI-JOIN (A Δ B): Auditoría 360° de Huérfanos</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_10_full_outer_join.webp" alt="FULL OUTER JOIN — Unión Completa (A ∪ B)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 10 • FULL OUTER JOIN: Unión completa (A ∪ B) de ambos conjuntos con NULL donde no hay cruce.</div>
+      </div>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_13_full_anti_join.webp" alt="FULL ANTI JOIN — Diferencia Simétrica (A Δ B)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 13 • FULL ANTI JOIN: Diferencia simétrica (50 clientes sin compras + 25 ventas sin cliente asignado).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Diferencia Simétrica para Reconciliación de Datos</h3>
@@ -483,6 +511,10 @@ WHERE c.ClienteID IS NULL OR v.VentaID IS NULL;</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. CROSS JOIN y SELF JOIN: Matrices Cartesianas y Organigrama Jerárquico</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/03_JOINS/imagen_14_cross_join.webp" alt="CROSS JOIN — Producto Cartesiano (A × B)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 14 • CROSS JOIN: Matriz cartesiana (A × B) que combina cada Segmento con cada Categoría.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Multiplicación Combinatoria y Auto-Referencia</h3>
@@ -541,6 +573,15 @@ CROSS JOIN (SELECT DISTINCT TOP 5 Categoria FROM dbo.Dim_Productos) c;</pre>
         <h4>⚠️ Pregunta de Entrevista</h4>
         <p><strong>P: ¿Por qué siempre debes usar <code>LEFT JOIN</code> y no <code>INNER JOIN</code> en un <code>SELF JOIN</code> de empleados/supervisores?</strong><br>
         <strong>R:</strong> Porque el nodo raíz (el CEO o Director General) tiene <code>SupervisorID IS NULL</code>; un <code>INNER JOIN</code> lo eliminaría silenciosamente del organigrama.</p>
+      </div>
+    `
+  },
+  {
+    isFullPlate: true,
+    volMeta: "Vol. 6 • Masterclass JOINs 360° • Mapa Comparativo",
+    html: `
+      <div class="full-plate-page">
+        <img src="coleccion_arte_30/03_JOINS/imagen_15_mapa_comparativo_joins.webp" alt="Mapa Comparativo de los 9 Patrones JOIN en SQL Server" class="full-plate-img">
       </div>
     `
   },
