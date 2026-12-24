@@ -8,6 +8,10 @@ window.SQL_VOL09 = [
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Ciclo de Vida de una Consulta (Parser, Algebrizer, Optimizer y Buffer)</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/05_Rendimiento_y_Analisis/imagen_22_flujo_ejecucion.webp" alt="Flujo de Ejecución de una Consulta T-SQL en SQL Server" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 22 • Flujo de ejecución de una consulta T-SQL: Procesamiento Lógico (Relational Engine) vs. Trabajo Físico (Storage Engine).</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Del Texto T-SQL al Dato en Memoria</h3>
@@ -243,6 +247,10 @@ FROM dbo.Dim_Clientes WHERE Ciudad = 'Santiago';</pre>
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Index Seek vs. Scan, Key Lookup y Covering Index (INCLUDE)</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/05_Rendimiento_y_Analisis/imagen_23_indices.webp" alt="Índices en SQL Server: Table Scan vs. Index Seek (B-Tree)" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 23 • Table Scan (recorrido completo secuencial) vs. Index Seek sobre estructura jerárquica B-Tree.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Navegar vs. Recorrer</h3>

@@ -8,6 +8,10 @@ window.SQL_VOL08 = [
         <span class="page-num-pill">Página {{NUM}} / {{TOTAL}}</span>
       </div>
       <h2 class="chapter-title">{{NUM}}. Vistas en SQL Server: Simples, Complejas y WITH CHECK OPTION</h2>
+      <div class="sec editorial-figure-sec">
+        <img src="coleccion_arte_30/04_SQL_Avanzado/imagen_21_vista_maestra.webp" alt="Vista Maestra de Producción — dbo.vw_ReporteImpacto360" class="editorial-figure-img">
+        <div class="editorial-figure-caption">Figura 21 • Vista Maestra de Producción (dbo.vw_ReporteImpacto360): Capa virtual que integra las 5 tablas del modelo estrella para BI.</div>
+      </div>
 
       <div class="sec">
         <h3>📘 Definición Formal: Consultas Almacenadas y Capa Semántica</h3>
